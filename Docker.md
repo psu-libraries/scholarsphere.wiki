@@ -3,7 +3,7 @@ We have dockerized a lot of the parts of the ScholarSphere stack. A developer ca
 # Setup (OS X)
 If you don't have docker installed, you can install Docker via the following commands
 ```
-brew cask install docker
+brew cask install docker --appdir=~/Applications
 open ~/Applications/Docker.app
 ```
 
