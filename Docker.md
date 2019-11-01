@@ -22,6 +22,24 @@ docker-compose commands will run foregrounded, you can shoot them to the backgro
 docker-compose up -d solr
 ```
 
+### Attaching to the rails container 
+Often you want to attach to the `rails s` process. When running Rails in the container, you can attach to rails by running the following 
+```
+docker-compose attach scholarsphere-4_web_1
+```
+where `scholarsphere-4_web_1` is the name of the web container (from `docker ps`)
+
+### Running commands 
+If you need to run commands in the context of the rails application, you can do so by running the following prefix
+```
+docker-compose exec web {{ command }}
+```
+Examples of things you might want to do 
+```
+docker-compose exec web bundle install
+docker-compose exec web rails c
+```
+
 ### Logs
 By default docker-compose will run foregrounded, and all the logs will be smashed together. I like to run in daemon mode, and then look at the logs on a service by service basis.
 
