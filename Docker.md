@@ -84,25 +84,5 @@ root@3638aa52a9c8:/data# ls
 data  log4j2.xml  logs
 ```
 
-## Service Reference 
-nearly all configuration is sent to the containers via environment variables, for the most up to date information look at the `environment` blocks in `docker-compose.yml`
-
-### Mino
-Exposes minio on localhost:9002
-MINIO_ACCESS_KEY: scholarsphere
-MINIO_SECRET_KEY: scholarsphere
-
-### Solr
-Exposes solr on localhost:8983
-
-### Postgres
-Exposes postgres on localhost:5432
-POSTGRES_PASSWORD: scholarsphere
-POSTGRES_USER: scholarsphere
-POSTGRES_DB: scholarsphere
-
-### Adminier
-as a convenience we ship adminer to run on port 8080, when running adminer you can connect to your database via http://localhost:8080 and the credentials above.
-
 
 
