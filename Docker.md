@@ -23,7 +23,7 @@ docker-compose up -d solr
 ```
 
 ### Attaching to the rails container 
-Often you want to attach to the `rails s` process. When running Rails in the container, you can attach to rails by running the following 
+Often you want to attach to the `rails s` process. When running Rails in the container, you can attach to rails by running the following. This is useful if you need to bind to the process for things like `byebug` or `binding.pry`
 ```
 docker-compose attach scholarsphere-4_web_1
 ```
