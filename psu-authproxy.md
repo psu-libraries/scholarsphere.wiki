@@ -18,3 +18,7 @@ OAUTH_APP_ID:
 OAUTH_APP_URL: # this is likely http://localhost:3001
 OAUTH_APP_SECRET:
 ```
+
+
+Docker notes:
+If you're running scholarsphere in docker, via docker-compose, and you're on a Mac -- the `OAUTH_APP_URL` will be `host.docker.internal:3001` and you'll need to modify your hosts file so that `host.docker.internal` resolves to 127.0.0.1
