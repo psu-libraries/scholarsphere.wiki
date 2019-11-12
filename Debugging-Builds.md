@@ -11,7 +11,7 @@ given the following is failing in Drone CI; here is how we'd debug it
 First, we build a fresh throwaway container.
 This builds a container with the tag `foo` in the current directory `.`
 ```
-docker build -t foo . 
+docker build -t foo . --target base
 ```
 
 Once built, we run the container with an interactive terminal, so we can look around.
