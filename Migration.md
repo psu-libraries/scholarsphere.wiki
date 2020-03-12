@@ -36,8 +36,8 @@ Clear out the database data from the previous migration:
 
 Clear out Solr, from the rails console:
 
-    > Blacklight.
-    > Blacklight.
+    > Blacklight.default_index.connection.delete_by_query('*:*')
+    > Blacklight.default_index.connection.commit
 
 If necessary, restart the Rails app:
 
