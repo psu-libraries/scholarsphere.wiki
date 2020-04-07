@@ -51,6 +51,8 @@ Copy the token to the `scholarsphere-client.yml` file on Scholarsphere 3.
 
 ### Running Tests
 
+#### New Migrations
+
 From the console of the v.3 application, create a list of resources you want to migrate:
 
 ``` ruby
@@ -66,6 +68,22 @@ Scholarsphere::Migration::Resource.all.map(&:migrate)
 ```
 
 Check the `message` of each once it's done.
+
+#### Existing Migrations
+
+Clear out any or all previous runs:
+
+``` ruby
+Scholarsphere::Migration::Resource.update_all(client_status: nil, client_message: nil, exception: nil, started_at: nil, completed_at: nil)
+```
+
+Queue up the jobs:
+
+``` ruby
+Scholarsphere::Migration::Resource.all.map do |resource|
+  Scholarsphere::Migration::Job.perform_later(resource)
+end
+```
 
 
 ## API Considerations
