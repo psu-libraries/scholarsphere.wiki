@@ -14,7 +14,7 @@ The following table describes how metadata fields are stored (at the Work or Ver
 
 | Metadata Description   | Associated with Work/Version | Comment                         |
 |------------------------|------------------------------|---------------------------------|
-| Visibility/ACL         | Work                         | Applies to All Versions         |
+| Visibility/ACL         | Work                         | Applies to all Versions         |
 | Depositor              | Work                         | ...                             |
 | Work Type              | Work                         | ...                             |
 | Embargo Release Date   | Work                         | ...                             |
