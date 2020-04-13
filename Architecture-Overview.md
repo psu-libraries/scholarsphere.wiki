@@ -1,6 +1,6 @@
 # Works and Work Versions
 
-__Works__ are the primary unit of content in ScholarSphere. A Work consist of metadata and a series of __Versions__, each of which includes additional descriptive metadata (title, publication date, creators, etc.) and uploaded files. 
+The __Work__ is the primary unit of content in ScholarSphere. A Work consist of metadata and a series of __Versions__, each of which includes additional descriptive metadata (title, publication date, creators, etc.) and uploaded files. 
 
 A Work Version exists in one of three states:
 
