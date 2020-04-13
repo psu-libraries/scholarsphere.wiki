@@ -12,19 +12,20 @@ In addition, the current Version of a Work (the Version presented to users who a
 
 The following table describes how metadata fields are stored (at the Work or Version-level) and indicates fields that may or may not change between Versions.
 
-| Metadata Description            | Associated with Work/Version   | Comment                         |
-|---------------------------------|--------------------------------|---------------------------------|
-| Visibility/ACL                  | Work                           | Applies to All Versions         |
-| Depositor                       | Work                           | ...                             |
-| Work Type                       | Work                           | ...                             |
-| Embargo Release Data            | Work                           | ...                             |
-| DOI                             | Both                           | Work-level & Version-level DOIs |
-| Version State                   | Version                        | Only one Draft Version per Work |
-| Title                           | Version                        | Can Change between Versions     |
-| Creators                        | Version                        | ...                             |
-| Keywords                        | Version                        | ...                             |
-| Publication Date                | Version                        | ...                             |
-| ... additional descriptive info | Version                        | ...                             |
+| Metadata Description   | Associated with Work/Version | Comment                         |
+|------------------------|------------------------------|---------------------------------|
+| Visibility/ACL         | Work                         | Applies to All Versions         |
+| Depositor              | Work                         | ...                             |
+| Work Type              | Work                         | ...                             |
+| Embargo Release Date   | Work                         | ...                             |
+| Collection Memberships | Work                         | ...                             |
+| DOI                    | Both                         | Work-level & Version-level DOIs |
+| Version State          | Version                      | Only one Draft Version per Work |
+| Title                  | Version                      | Can Change between Versions     |
+| Creators               | Version                      | ...                             |
+| Keywords               | Version                      | ...                             |
+| Publication Date       | Version                      | ...                             |
+| etc.                   | Version                      | ...                             |
 
 
 
