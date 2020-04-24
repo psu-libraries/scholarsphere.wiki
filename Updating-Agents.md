@@ -1,4 +1,4 @@
-Run the depositor's report outlined in #migration and examine the report for Agent records that need to be linked to a given User.
+Run the depositor's report outlined in [migration](Migration#preparing-scholarsphere-4) and examine the report for Agent records that need to be linked to a given User.
 
 ## Updating an Agent
 
