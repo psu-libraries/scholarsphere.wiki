@@ -4,7 +4,7 @@ The __Work__ is the primary unit of content in ScholarSphere. A Work consist of 
 
 ## Descriptive Metadata
 
-The following fields list the primary descriptive metadata fields for Works. (These value can change between version).
+The following fields list the primary descriptive metadata fields for Works. (These values can change between versions).
 
 | Field Name     | Description                        | Example Value                                      | 
 |----------------|------------------------------------|----------------------------------------------------| 
@@ -41,6 +41,8 @@ A Work Version exists in one of three states:
 
 In addition, the current Version of a Work (the Version presented to users who access the Work) is the most recently Published or Withdrawn Version. 
 
+## Work vs Work Version Metadata
+
 The following table describes how metadata fields are stored (at the Work or Version-level) and indicates fields that may or may not change between Versions.
 
 | Metadata Description         | Associated with Work/Version | Comment                         |
@@ -52,13 +54,7 @@ The following table describes how metadata fields are stored (at the Work or Ver
 | Collection Memberships       | Work                         | ...                             |
 | DOI                          | Both                         | Work-level & Version-level DOIs |
 | Version State                | Version                      | Only one Draft Version per Work |
-| Title                        | Version                      | Can Change between Versions     |
-| Creators                     | Version                      | ...                             |
-| Keywords                     | Version                      | ...                             |
-| Publication Date             | Version                      | ...                             |
-| Rights                       | Version                      | ...                             |
-| *other descriptive metadata* | Version                      | ...                             |
-
+| *descriptive metadata (see table)* | Version                      | ...                             |
 
 ## Work Visibility
 
