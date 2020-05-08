@@ -25,8 +25,27 @@ The following table describes how metadata fields are stored (at the Work or Ver
 | Creators               | Version                      | ...                             |
 | Keywords               | Version                      | ...                             |
 | Publication Date       | Version                      | ...                             |
-| etc.                   | Version                      | ...                             |
+| Rights                 | Version                      | ...                             |
+| *other descriptive metadata*  | Version                      | ...                             |
 
+
+# Work Visibility
+
+Works have one of three visibility levels that affect whether files and metadata of the works published versions are accessible to the public or only to users logged-in with a PSU account. 
+
+| Visibility     | Files                 | Metadata              |
+|----------------|-----------------------|-----------------------|
+| __Public__     | Public                | Public                |
+| __Penn State__ | PSU account required  | Public                |
+| __Restricted__ | Depositor/admins      | Depositor/admins      |
+
+- __Public__: Files and metadata of the work's published versions can be accessed/downloaded by anyone. 
+- __Penn State__: Metadata of the work's published versions can be accessed/downloaded by anyone, however files are only accessible to users logged-in with their Penn State account.
+- __Restricted__: Files and metadata are only accessible to the depositor and repository administrators. This visibility setting can only be applied by repository administrators.
+
+# Embargoes
+
+Depositors may request to publish their work under an embargo. During the duration of the embargo, the metadata records of the work's published versions are publicly accessible however the associated files are restricted. (The web page for the work is public, but the files will not be downloadable). When the embargo expires, the files are accessible according to the sork's visibility settings (see above).
 
 
 
