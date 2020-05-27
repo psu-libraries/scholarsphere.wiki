@@ -1,6 +1,6 @@
 # Works
 
-The __Work__ is the primary unit of content in ScholarSphere. A Work consist of a series of __Versions__ with descriptive metadata (title, publication date, creators, etc.) and uploaded files. A Work's most recent published Version is the preferred Version of the Work.
+The __Work__ is the primary unit of content in ScholarSphere. A Work consist of a series of __Versions__ with descriptive metadata (title, publication date, creators, etc.) and uploaded files. A Work's most recent published Version is the current Version of the Work.
 
 <img src="https://raw.githubusercontent.com/repub/dlc-scholarsphere-docs/master/images/work-version-diagram.svg" width="565" />
 
@@ -41,7 +41,7 @@ A Work Version exists in one of three states:
 - __Published__: files and metadata may be accessed according to the access settings of the Work the Version belongs to. Metadata and files of Published versions may only be modified by repository administrators; updates to the metadata or files should be made by creating a new Version.
 - __Withdrawn__: metadata (but not files) may be accessed according to the access settings of the Work the Version belongs to. Metadata and files may only be modified by repository administrators. Only repository administrators can set a Version to the Withdrawn state.
 
-In addition, the current Version of a Work (the Version presented to users who access the Work) is the most recently Published or Withdrawn Version. 
+The current Version of a Work (the Version presented to users who access the Work) is the most recently Published or Withdrawn Version. 
 
 ## Work vs Work Version Metadata
 
