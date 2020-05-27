@@ -2,6 +2,8 @@
 
 The __Work__ is the primary unit of content in ScholarSphere. A Work consist of a series of __Versions__ with descriptive metadata (title, publication date, creators, etc.) and uploaded files.  
 
+![Work & Version Diagram](https://raw.githubusercontent.com/repub/dlc-scholarsphere-docs/master/images/work-version-diagram.png)
+
 ## Descriptive Metadata
 
 The following fields list the primary descriptive metadata fields for Works. (These values can change between versions).
