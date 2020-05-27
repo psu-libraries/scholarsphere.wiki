@@ -1,12 +1,12 @@
 # Works
 
-The __Work__ is the primary unit of content in ScholarSphere. A Work consist of a series of __Versions__ with descriptive metadata (title, publication date, creators, etc.) and uploaded files.  
+The __Work__ is the primary unit of content in ScholarSphere. A Work consist of a series of __Versions__ with descriptive metadata (title, publication date, creators, etc.) and uploaded files. A Work's most recent published version is the preferred version of the work.
 
 <img src="https://raw.githubusercontent.com/repub/dlc-scholarsphere-docs/master/images/work-version-diagram.svg" width="565" />
 
 ## Descriptive Metadata
+Descriptive metadata is stored at the Version.
 
-The following fields list the primary descriptive metadata fields for Works. (These values can change between versions).
 
 | Field Name     | Description                        | Example Value                                      | 
 |----------------|------------------------------------|----------------------------------------------------| 
@@ -31,7 +31,7 @@ The following fields list the primary descriptive metadata fields for Works. (Th
 
 ## Files
 
-Works can have multiple files.
+Like metadata, files are associated with Works at the Version level. 
 
 ## Work Version States
 
