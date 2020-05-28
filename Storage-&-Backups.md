@@ -4,3 +4,8 @@ Files deposited to ScholarSphere are uploaded to an AWS S3 bucket (the primary b
 
 
 Both the primary bucket and the replication bucket have [Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html) enabled. This means, in part, that deleted files are marked as deleted but they are still recoverable. When versioning is enabled and a file is deleted, the current version of the file is set to a "deletion marker"; the file can be recovered by deleting the deletion marker. 
+
+## Backup Requirements
+
+- Files uploaded to ScholarSphere should be retained for a minimum of 30 days (even if they are deleted by the user). 
+
