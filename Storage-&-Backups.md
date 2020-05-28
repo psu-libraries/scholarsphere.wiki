@@ -1,10 +1,3 @@
-# File Storage
-
-Files deposited to ScholarSphere are uploaded to an AWS S3 bucket (the primary bucket) in us-east-1 (North Virginia). The primary bucket is replicated to us-west-2 (Oregon). In addition, files are archived (or "transitioned") to AWS S3 Glacier for long-term backup. It can take up to 24 hours for deposited files to be backed up to S3 Glacier storage.
-
-
-Both the primary bucket and the replication bucket have [Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html) enabled. This means, in part, that deleted files are marked as deleted but they are still recoverable. When versioning is enabled and a file is deleted, the current version of the file is set to a "deletion marker"; the file can be recovered by deleting the deletion marker. 
-
 ## File Storage & Backup Requirements
 
 - The Libraries must be able to permanently delete all copies and backups of a file if required by law or University policy.
@@ -13,4 +6,10 @@ Both the primary bucket and the replication bucket have [Versioning](https://doc
 - Files of published work versions are retained and made accessible (in accordance with the visibility settings of the work) for the lifetime of the repository. They should be replicated in at least two geographic regions and, additionally, backed-up on storage at University Park.
 - Files of withdrawn works are generally retained though access is limited to the depositor and repository mangers. Repository managers may permanently delete files associated with withdrawn work versions.
 
+
+## Implementation Details
+
+Files deposited to ScholarSphere are uploaded to an AWS S3 bucket (the primary bucket) in us-east-1 (North Virginia). The primary bucket is replicated to us-west-2 (Oregon). In addition, files are archived (or "transitioned") to AWS S3 Glacier for long-term backup. It can take up to 24 hours for deposited files to be backed up t S3 Glacier storage.
+
+Both the primary bucket and the replication bucket have [Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html) enabled. This means, in part, that deleted files are marked as deleted but they are still recoverable. When versioning is enabled and a file is deleted, the current version of the file is set to a "deletion marker"; the file can be recovered by deleting the deletion marker. 
 
