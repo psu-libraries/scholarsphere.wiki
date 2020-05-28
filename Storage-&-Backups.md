@@ -2,7 +2,7 @@
 
 - The Libraries must be able to permanently delete all copies and backups of a file if required by law or University policy.
 - If a file is deleted by a user (for example, a file attached to a deleted draft work version), the file should be recoverable for a minimum of 30 days. The only exceptions are files the Libraries are required by law or University policy to immediately and permanently delete.
-- Once a work version is published, the associated files can only be deleted by repository managers.
+- Once a work version is published, the associated files cannot be deleted. (Repository managers may, however, withdrawn the work version and delete the files if necessary).
 - Files of published work versions are retained and made accessible (in accordance with the visibility settings of the work) for the lifetime of the repository. They should be replicated in at least two geographic regions and, additionally, backed-up on storage at University Park.
 - Files of withdrawn work versions are generally retained though access is limited to the depositor and repository mangers. Repository managers may permanently delete files associated with withdrawn work versions.
 
