@@ -116,10 +116,14 @@ Clear out any or all previous runs:
 Scholarsphere::Migration::Resource.update_all(client_status: nil, client_message: nil, exception: nil, started_at: nil, completed_at: nil)
 ```
 
-Queue up the jobs:
+Queue up the jobs, with works first, then collections:
 
 ``` ruby
-Scholarsphere::Migration::Resource.all.map do |resource|
+Scholarsphere::Migration::Resource.where(model: 'GenericWork').map do |resource|
+  Scholarsphere::Migration::Job.perform_later(resource)
+end
+
+Scholarsphere::Migration::Resource.where(model: 'Collection').map do |resource|
   Scholarsphere::Migration::Job.perform_later(resource)
 end
 ```
