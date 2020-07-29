@@ -19,3 +19,15 @@ OAUTH_TOKEN_URL=
 ```
 
 If you set the ENV variable of `AZURE_GRAPH_GROUPS` your group information will come out of the Microsoft Graph API, if the ENV variable is absent your groups will come out of the ID token. For a large percentage of users this is 1 in the same. There is a limitation on the # of items that can be in an ID token, so for users with a large number of groups the AZURE_GRAPH_GROUPS variable is preferred.
+
+
+Migrating from psu-authproxy
+```
+bundle exec rails c 
+user = User.all
+user.each do |u|
+  u.provider = 'azure_oauth'
+  u.save
+end
+```
+```
