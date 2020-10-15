@@ -84,10 +84,12 @@ Restart the Rails app:
 
 Create a migration app using a token from the current `scholarsphere-client.yml` file on Scholarsphere 3. If none is present, generate a new token and yaml config on the server. You can also copy the AWS keys to this file from the Scholarsphere 4 instance.
 
-    ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|                                                             
-      app.api_tokens.build(token: token)
-      app.contact_email = 'no_reply@scholarsphere.psu.edu'                                                                                    
-    end
+``` ruby
+ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|                                                             
+  app.api_tokens.build(token: token)
+  app.contact_email = 'no_reply@scholarsphere.psu.edu'                                                                                    
+end
+```
 
 ### Running Tests
 
