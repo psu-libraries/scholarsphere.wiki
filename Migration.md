@@ -78,15 +78,16 @@ Clear out Solr, from the rails console:
     > Blacklight.default_index.connection.delete_by_query('*:*')
     > Blacklight.default_index.connection.commit
 
-If necessary, restart the Rails app:
+Restart the Rails app:
 
     kubectl delete po scholarsphere-migration-xxxxxxx-yyyy
 
-Generate a new API token, from the Rails console:
+Create a migration app using a token from the current `scholarsphere-client.yml` file on Scholarsphere 3. If none is present, generate a new token and yaml config on the server. You can also copy the AWS keys to this file from the Scholarsphere 4 instance.
 
-    ApiToken.create(app_name: 'ScholarSphere 3 Migration', admin_email: 'agw13@psu.edu').token
-
-Copy the token to the `scholarsphere-client.yml` file on Scholarsphere 3.
+    ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|                                                             
+      app.api_tokens.build(token: token)
+      app.contact_email = 'no_reply@scholarsphere.psu.edu'                                                                                    
+    end
 
 ### Running Tests
 
