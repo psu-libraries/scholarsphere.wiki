@@ -31,6 +31,13 @@ To see all available service containers in the time period you selected:
 <base-query> | stats count by kubernetes.container_name
 ```
 
+### Scenario
+A user submits a ticket and says a work is giving them a 404 error, and they believe it should be.
+
+1. start with the base query
+
+2. filter down to only the rails pods 
+3. Choose status 404
 
 ### Tips
 1. filtering IN is more performant than filtering OUT. 
