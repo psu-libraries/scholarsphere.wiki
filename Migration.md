@@ -91,27 +91,19 @@ ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|
 end
 ```
 
-### Running Tests
+### Running Migrations
 
-#### New Migrations
+#### Update Resources
 
-From the console of the v.3 application, create a list of resources you want to migrate:
+From the console of the v.3 application, update the list of works and collections to be migrated:
 
 ``` ruby
 ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection', rows: 20_000, fl: ['id', 'has_model_ssim']).map do |hit|
-  Scholarsphere::Migration::Resource.create(pid: hit.id, model: hit.model)
+  Scholarsphere::Migration::Resource.find_or_create_by(pid: hit.id, model: hit.model)
 end
 ```
 
-Migrate each resource:
-
-``` ruby
-Scholarsphere::Migration::Resource.all.map(&:migrate)
-```
-
-Check the `message` of each once it's done.
-
-#### Existing Migrations
+#### Remove Previous States
 
 Clear out any or all previous runs:
 
