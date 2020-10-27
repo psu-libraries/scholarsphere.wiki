@@ -98,7 +98,7 @@ end
 From the console of the v.3 application, create a list of resources you want to migrate:
 
 ``` ruby
-ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection', rows: 10_000, fl: ['id', 'has_model_ssim']).map do |hit|
+ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection', rows: 20_000, fl: ['id', 'has_model_ssim']).map do |hit|
   Scholarsphere::Migration::Resource.create(pid: hit.id, model: hit.model)
 end
 ```
