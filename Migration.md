@@ -123,6 +123,17 @@ Scholarsphere::Migration::Resource.where(model: 'Collection').map do |resource|
 end
 ```
 
+## Migrating Statistics
+
+From the v.3 source application's console:
+
+    > Scholarsphere::Migration::Statistics.call
+
+Copy the resulting csv file to the v.4 instance and run
+
+    bundle exec rake migration:statistics[statistics.csv]
+
+
 
 ## API Considerations
 
