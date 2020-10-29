@@ -91,9 +91,11 @@ This may also take a few moments while it searches for the Agents that might mat
 
 Copy the resulting `missing_depositors.json` file to your computer and look through the results. Those depositors that are proxies for other users will have a name completely different than the names associated with the works or collections they have deposited. However, if a user has an agent identical or very similar to their user name, then it is likely that their agent record needs to be updated with their Penn State id.
 
+As of Oct. 29, there are only 27 "missing" depositors, but these are acceptable because either we can't tell which creators is associated with the Penn State access id, or it was a proxy deposit and the proxy depositor was never indicated as such.
+
 See [Updating Agents](Updating-Agents) for information about how to update agent records with their Penn State ids.
 
-### Preparing Scholarsphere 4
+### Scholarsphere 4
 
 Clear out the database data from the previous migration:
 
