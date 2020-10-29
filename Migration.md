@@ -25,7 +25,9 @@ In the search and display interfaces, any references to a "creation date" or "de
 
 Local testing can be done by running instances of both SS v.3 and SS v.4 locally and creating sample records in one to be migrated over to the other. Once the initial steps are complete, and migration works in a local context, we can move into the QA environment and use duplicated content from production.
 
-### Preparing Scholarsphere 3
+## Prep
+
+### Scholarsphere 3
 
 If necessary, sync the latest production data to QA or Stage. You will also need to set the `REPOSITORY_FILESTORE_HOST` under `application.yml` to the production location, "https://scholarsphere.psu.edu/binaries". This is so the synced data will resolve to the prod location and not qa.
 
@@ -40,6 +42,30 @@ Configure `scholarsphere-client.yml`
     AWS_SECRET_ACCESS_KEY: "xxxxxxx"
     AWS_ACCESS_KEY_ID:     "xxxxxxx"
     AWS_BUCKET:            "edu.psu.libraries.scholarsphere.migration"
+
+#### Users
+
+In some cases, there are depositors who do not have an associate user record. To find this, get a list of depositors from Solr and check for any missing user records:
+
+``` ruby
+users = {}
+
+ActiveFedora::SolrService.query('depositor_ssim:*', fl: ['depositor_ssim'], rows: 100000).map do |hit|
+  users[hit['depositor_ssim'].first] = nil
+end
+
+users.map { |user, value| users[user] = User.find_by(login: user) }
+```
+
+Create new user records for those depositors that don't have one:
+
+``` ruby
+users.select { |user, value| value.nil? }.keys.map do |user|
+  u = User.create(login: user, email: user)
+  u.populate_attributes
+end
+```
+
 
 #### Depositors Report
 
