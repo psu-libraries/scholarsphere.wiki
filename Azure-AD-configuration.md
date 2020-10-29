@@ -30,4 +30,18 @@ user.each do |u|
   u.save
 end
 ```
-```
+
+
+### adding a reply URL
+1.) aad.portal.azure.com/
+2.) Click on "Azure Active Directory"
+3.) Click on "App Registrations"
+4.) Click on "Penn State University Libraries"
+5.) Click on "Authention"
+6.) Click on "add URI" below the list of URIs. input the new uri and save
+
+OR 
+
+This link might get you there
+https://aad.portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/Overview/appId/5558bf6e-4332-4c6c-8881-fd43331773d0/isMSAApp/
+
