@@ -56,7 +56,7 @@ The work type is a new field and will be mapped from the existing resource type.
 
 Both creators and depositors are mapped to Actor records in version 4.0. Records of creators that have current credentials in Penn State's identity management system will have their migrated records update with this information. All matches are done via the access account.
 
-For depositors that have missing access account information, a depositors report is generated and any missing information is supplied when possible.
+For depositors that have missing access account information, a depositors report is generated and any missing information is supplied when possible. For more information, see https://github.com/psu-stewardship/scholarsphere-4/wiki/Updating-Depositors
                                                                                                                           
 ### NOIDs                                                                                                                  
                                                                                                                            
