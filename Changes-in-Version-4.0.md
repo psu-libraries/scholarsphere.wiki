@@ -50,7 +50,9 @@ Most fields that are multiple, will remain multiple with a few exceptions:
 
 ### Work Type and Resource Type                                                                                                            
 
-The work type is a new field and will be mapped from the existing resource type. Only the _first_ resource type will be used for the mapping. Additional resource types will be migrated to the new work, however, they will not be available for editing or viewing.
+The work type is a new field and will be mapped from the existing resource type. Work types map to resources types 1:1, so any existing resource type in version 3 will map to a work type in version 4.
+
+For those version 3 works that have multiple resources types, we will map these to a single work type based on a mapping procedure defined in https://github.com/psu-stewardship/scholarsphere-4/issues/148.
 
 ### Creators and Depositors                                                                                                             
 
