@@ -8,19 +8,6 @@ Borrowing on our previous experience with migrating to Fedora 4, and other migra
 * migrate data by pushing from the Scholarsphere 3 application into Scholarsphere 4, most likely via an API
 * check the inventory against the content in Scholarsphere 4 to verify all content has been transferred
 
-### Dates
-
-In order to preserve the original creation dates from Scholarsphere 3, each resource's creation date in Scholarsphere 3 will be migrated to a new field in Scholarsphere 4. These fields are as follows:
-
-* GenericWork: `date_uploaded`
-* FileSet: `date_uploaded`
-* Collection: `create_date`
-
-Each of these fields will be migrated to the `deposited_at` field of the Work, FileResource, and Collection objects respectively. Rails will still apply the `created_at` and `modified_at` timestamps as it normally does, and any new resources will also have their `deposited_at` field set to the current time.
-
-In the search and display interfaces, any references to a "creation date" or "deposit date" will always refer to the database's `deposited_at` field.
-
-
 ## Testing
 
 Local testing can be done by running instances of both SS v.3 and SS v.4 locally and creating sample records in one to be migrated over to the other. Once the initial steps are complete, and migration works in a local context, we can move into the QA environment and use duplicated content from production.
