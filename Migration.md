@@ -30,8 +30,13 @@ Configure `scholarsphere-client.yml`
     AWS_ACCESS_KEY_ID:     "xxxxxxx"
     AWS_BUCKET:            "edu.psu.libraries.scholarsphere.migration"
 
+## Phase 2: Deployment
+Timing: Any time before 16 Nov.
 
-## Phase 2: Migration
+https://github.com/psu-stewardship/scholarsphere-4/wiki/Production-Deployment
+
+
+## Phase 3: Migration
 
 Timing: From 16 Nov. at 7 pm until 17 Nov. at 7 am
 
@@ -45,14 +50,11 @@ Open a new terminal window or tmux session and obtain a list of production pods:
 
 Login to one of the two Rails pods, ex. `scholarsphere-xxxxxxxxxxxx-yyyyy`. Either one will work:
 
-    kubectl exec -it scholarsphere-xxxxxxxxxxxx-yyyyy /bin/bash
+    kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
-From the pod's shell run:
-
-    source /vault/secrets/config
 
 Remove any database data from any previous tests. **This will completely delete all data from the database**
-
+    bundle exec rails c
     DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rake db:schema:load
 
 Start a new Rails console session:
@@ -66,8 +68,7 @@ From the console, remove any Solr index data:
 
 Exit out both the Rails console and pod shell, returning to your local shell, and restart the application by deleting both the running Rails pods:
 
-    kubectl delete po scholarsphere-xxxxxxxxxxxx-yyyyy
-    kubectl delete po scholarsphere-xxxxxxxxxxxx-zzzzz
+    kubectl delete po -l app.kubernetes.io/name=scholarsphere
 
 Verify that the pods have been restarted:
 
@@ -77,11 +78,10 @@ You should see two new pods in the list with a recent value for `AGE`.
 
 Login to one of the newly restarted Rails pods:
 
-    kubectl exec -it scholarsphere-xxxxxxxxxxxx-zzzzz /bin/bash
+    kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
 Create a new Rails console session:
 
-    source /vault/secrets/config
     bundle exec rails c
 
 Leave the Rails session open.
@@ -154,7 +154,7 @@ Visit https://scholarsphere.psu.edu/admin/queues/overview and verify the jobs ar
 
 At this point, you can stop and wait for the migration to finish, which will take a couple of hours.
 
-## Phase 3: Post-Migration
+## Phase 4: Post-Migration
 
 Timing: From 17 Nov. at 7 am until TBD
 
