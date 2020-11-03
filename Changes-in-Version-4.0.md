@@ -82,3 +82,21 @@ In order to preserve the original creation dates from version 3, each resource's
 Each of these fields will be migrated to the `deposited_at` field of the Work, FileResource, and Collection objects respectively. Rails will still apply the `created_at` and `modified_at` timestamps as it normally does, and any new resources will also have their `deposited_at` field set to the current time.
 
 In the search and display interfaces, any references to a "creation date" or "deposit date" will always refer to the database's `deposited_at` field.
+
+## Access Policies
+
+With the recent adoption of open access at Penn State, private or restricted works will not be allowed in version 4 of Scholarsphere. Any work that has a restricted visibility or is otherwise not viewable to the public or Penn State community, will be migrated to a draft state so that it can be updated for open access.
+
+To that end, any metadata for a published work will always be viewable by the public. Only access to the files will be restricted based on a few factors.
+
+### Visibility
+
+The concept of "visibility" is dropped in favor of "access."
+
+### Penn State Access
+
+Works that are designated as _Penn State access_ will have their files restricted to registered users of the Penn State community.
+
+### Embargoed Access
+
+When a work is embargoed, only its files are restricted until the embargo is lifted. The depositor and anyone granted "edit" access via access controls will be able to view or download the files.
