@@ -22,15 +22,24 @@ additional metadata from file sets will be migrated beyond what is outlined belo
 | Publisher     | ✅        | ✅         |
 | Subject       | ✅        | ✅         |
 | Language      | ✅        | ✅         |
-| Based_near    | ✅        | ✅         |
-| Related_url   | ✅        | ✅         |
+| Based Near    | ✅        | ✅         |
+| Related URL   | ✅        | ✅         |
 | Source        | ✅        | ✅         |
-| Date Published| ✅        | ✅         |
+| Date Published| see below | see below   |
 | Date Created  | see below | see below   |
 | DOI           | ✅        | ✅         |                                                                                                           
 | Permissions   | ✅        | ✅         |                                                                                    
 | Depositor     | ✅        | ✅         |                                                                                    
                                                                                                                            
+### Cardinality
+
+Most fields that are multiple, will remain multiple with a few exceptions:
+
+* any multiple titled resources will be denied prompting the original resource to be updated
+  * this is a safety catch since multiple titles are allowed currently in version 3
+* descriptions are concatenated into one field via line breaks
+* published dates are concatenated into one field via line commas
+
 ### File Sets
 
 * titles will _not_ be migrated, only the name of the original file
@@ -56,3 +65,7 @@ NOIDs for works, collections, and file sets are all migrated, but only for the p
 ### Embargoes
 
 Embargoes are migrated, but only for works. If a work has file sets with embargoes, only the _furthest_ embargo is used. For example, a work has two files. The work has an embargo for January 1, 2025, whereas one of the files has an embargo for March 2, 2025. The migrated embargo is March 2, 2025, and it is applied to the entire work and all its contained files.
+
+### Rights
+
+Rights are _not_ migrated for collections. Any work with multiple rights will be changed to have only one value. For more information see https://github.com/psu-stewardship/scholarsphere-4/issues/331.
