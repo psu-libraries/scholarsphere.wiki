@@ -48,12 +48,13 @@ Open a new terminal window or tmux session and obtain a list of production pods:
     kubens scholarsphere
     kubectl get pods
 
-Login to one of the two Rails pods, ex. `scholarsphere-xxxxxxxxxxxx-yyyyy`. Either one will work:
+Login to one of the two Rails pods:
 
     kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
 
 Remove any database data from any previous tests. **This will completely delete all data from the database**
+
     bundle exec rails c
     DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rake db:schema:load
 
@@ -150,13 +151,23 @@ end
 
 Open a web page and visit the version 4 url, but don't login. You should begin to see work being migrated.
 
-Visit https://scholarsphere.psu.edu/admin/queues/overview and verify the jobs are queued and are completing successfully.
+Visit https://scholarsphere.k8s.libraries.psu.edu/admin/queues/overview and verify the jobs are queued and are completing successfully.
 
 At this point, you can stop and wait for the migration to finish, which will take a couple of hours.
 
 ## Phase 4: Post-Migration
 
 Timing: From 17 Nov. at 7 am until TBD
+
+TODO after Thurs Nov 5, change the sas records to libraries.psu.edu records that we control. keep one for legacy, and one for scholarsphere 4
+* update DNS for scholarsphere.psu.edu from:
+```
+scholarsphere-lb.libraries.psu.edu IN A 146.186.106.173
+```
+to:
+```
+scholarsphere-lb.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
+```
 
 ### Updating Work Types
 
