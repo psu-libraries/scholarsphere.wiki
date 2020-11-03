@@ -30,29 +30,6 @@ Configure `scholarsphere-client.yml`
     AWS_ACCESS_KEY_ID:     "xxxxxxx"
     AWS_BUCKET:            "edu.psu.libraries.scholarsphere.migration"
 
-### Scholarsphere 4
-
-Clear out the database data from the previous migration:
-
-    DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rake db:schema:load
-
-Clear out Solr, from the rails console:
-
-    > Blacklight.default_index.connection.delete_by_query('*:*')
-    > Blacklight.default_index.connection.commit
-
-Restart the Rails app:
-
-    kubectl delete po scholarsphere-migration-xxxxxxx-yyyy
-
-Create a migration app using a token from the current `scholarsphere-client.yml` file on Scholarsphere 3. If none is present, generate a new token and yaml config on the server. You can also copy the AWS keys to this file from the Scholarsphere 4 instance.
-
-``` ruby
-ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|                                                             
-  app.api_tokens.build(token: token)
-  app.contact_email = 'no_reply@scholarsphere.psu.edu'                                                                                    
-end
-```
 
 ## Phase 2: Migration
 
@@ -145,9 +122,7 @@ ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|
 end
 ```
 
-#### Update Resources
-
-From the console of the v.3 application, update the list of works and collections to be migrated:
+Return to the Rails console for the **version 3 instance**, and update the list of works and collections to be migrated:
 
 ``` ruby
 ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection', rows: 20_000, fl: ['id', 'has_model_ssim']).map do |hit|
@@ -155,9 +130,7 @@ ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection
 end
 ```
 
-#### Remove Previous States
-
-Clear out any or all previous runs:
+Clear out the results from any previous runs:
 
 ``` ruby
 Scholarsphere::Migration::Resource.update_all(client_status: nil, client_message: nil, exception: nil, started_at: nil, completed_at: nil)
@@ -174,6 +147,12 @@ Scholarsphere::Migration::Resource.where(model: 'Collection').map do |resource|
   Scholarsphere::Migration::Job.perform_later(resource)
 end
 ```
+
+Open a web page and visit the version 4 url, but don't login. You should begin to see work being migrated.
+
+Visit https://scholarsphere.psu.edu/admin/queues/overview and verify the jobs are queued and are completing successfully.
+
+At this point, you can stop and wait for the migration to finish, which will take a couple of hours.
 
 ## Phase 3: Post-Migration
 
