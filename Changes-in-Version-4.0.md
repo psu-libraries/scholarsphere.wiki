@@ -69,3 +69,16 @@ Embargoes are migrated, but only for works. If a work has file sets with embargo
 ### Rights
 
 Rights are _not_ migrated for collections. Any work with multiple rights will be changed to have only one value. For more information see https://github.com/psu-stewardship/scholarsphere-4/issues/331.
+
+
+### Dates
+
+In order to preserve the original creation dates from version 3, each resource's creation date will be migrated to a new field. These fields are as follows:
+
+* GenericWork: `date_uploaded`
+* FileSet: `date_uploaded`
+* Collection: `create_date`
+
+Each of these fields will be migrated to the `deposited_at` field of the Work, FileResource, and Collection objects respectively. Rails will still apply the `created_at` and `modified_at` timestamps as it normally does, and any new resources will also have their `deposited_at` field set to the current time.
+
+In the search and display interfaces, any references to a "creation date" or "deposit date" will always refer to the database's `deposited_at` field.
