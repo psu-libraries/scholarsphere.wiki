@@ -102,3 +102,7 @@ Works that are designated as _Penn State access_ will have their files restricte
 ### Embargoed Access
 
 When a work is embargoed, only its files are restricted until the embargo is lifted. The depositor and anyone granted "edit" access via access controls will be able to view or download the files.
+
+### Collections
+
+Note that while permissions are migrated for collections, any collection in version 4 is always open access since it is only metadata. Migrated permissions in version 4 will only be relevant for determining edit access. Permissions in collections have never been, nor will be, applied to their contained works. Works have their separate permissions regardless of any collection they are in. 
