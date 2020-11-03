@@ -159,6 +159,21 @@ At this point, you can stop and wait for the migration to finish, which will tak
 
 Timing: From 17 Nov. at 7 am until TBD
 
+Change `DEFAULT_URL_HOST` to scholarsphere.psu.edu
+during the migration we use the name `scholarsphere.k8s.libraries.psu.edu` 
+```
+vault kv patch secret/app/scholarsphere/prod DEFAULT_URL_HOST=scholarsphere.psu.edu
+```
+
+Delete the pods one at a time to pick up the new config 
+```
+kubectl get pods -l app.kubernetes.io/name=scholarsphere
+kubectl delete pod {{ hash}}
+# wait for it to become healthy
+kubectl delete pod {{ hash 2 }}
+```
+
+
 TODO after Thurs Nov 5, change the sas records to libraries.psu.edu records that we control. keep one for legacy, and one for scholarsphere 4
 * update DNS for scholarsphere.psu.edu from:
 ```
