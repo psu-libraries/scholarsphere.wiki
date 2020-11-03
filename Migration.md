@@ -86,7 +86,13 @@ Scholarsphere::Migration::Resource.where(model: 'Collection').map do |resource|
 end
 ```
 
-## Migrating Statistics
+## Post-Migration Steps
+
+### Updating Work Types
+
+See https://github.com/psu-stewardship/scholarsphere-4/issues/670
+
+### Migrate Statistics
 
 From the v.3 source application's console:
 
