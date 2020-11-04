@@ -70,10 +70,16 @@ Verify the processes have successfully restarted:
 You should see multiple processes, one for each worker configured in every queue.
 
 ## Phase 2: Deployment
-Timing: Any time before 16 Nov.
 
-https://github.com/psu-stewardship/scholarsphere-4/wiki/Production-Deployment
+For instructions on deployment refer to Production-Deployment
 
+### Deployments for Testing
+
+Prior to November 16th, there will be multiple deployments used for testing. These can be tagged with the SHA of the commit or use a `4.0.0.betaN` where N is any number greater than zero.
+
+### Deploy 4.0.0
+
+On Monday, November 16th, during normal business hours, tag and deploy version 4.0.0 to production.
 
 ## Phase 3: Migration
 
