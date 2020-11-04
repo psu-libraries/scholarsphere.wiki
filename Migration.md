@@ -44,7 +44,7 @@ Print out the AWS environment variables that correspond to the configuration set
     ENV['AWS_ACCESS_KEY_ID']
     ENV['AWS_BUCKET']
 
-Verify that the `SS_CLIENT_KEY` in the yaml file matches the token in the version 4 application. If they do not match, update the application's token with the one from the yaml file. **Do not change the value the client key in the yaml file**.
+Verify that the `SS_CLIENT_KEY` in the yaml file matches the token in the version 4 application. If they do not match, update the application's token with the one from the yaml file. **Do not change the client key in the yaml file**.
 
 To update the application's token, from the Rails console of the version 4 pod:
 
