@@ -38,4 +38,4 @@ kubectl get pods -l app.kubernetes.io/name=scholarsphere -o custom-columns=NAME:
 
 ##### check the apps health 
 
-curl https://scholarsphere.k8s.libraries.psu.edu/health/all.json | jq 
+curl --silent https://scholarsphere.k8s.libraries.psu.edu/health/all.json | jq 
