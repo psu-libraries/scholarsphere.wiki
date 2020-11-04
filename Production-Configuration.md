@@ -37,6 +37,9 @@
 | DD_AGENT_HOST         | set based of host pod is running on            |               |
 
 
+Any value that gets set via vault will trump any value set via the deployment. If we want to override SMTP_ADDRESS for a short time, we could do it in vault and perform a rollout on the deployments 
+
+
 You can override any of the app values in the scholarsphere-config repository, by adding the values to the argocd application object.  for example, the file `./argocd-prod/prod.yaml` in the `scholarsphere-config` to turn off json logging you'd issue a PR :
 
 ```
