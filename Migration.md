@@ -44,17 +44,13 @@ Print out the AWS environment variables that correspond to the configuration set
     ENV['AWS_ACCESS_KEY_ID']
     ENV['AWS_BUCKET']
 
-Verify/Update the yaml file on the version 3 jobs server as needed.
+Verify that the `SS_CLIENT_KEY` in the yaml file matches the token in the version 4 application. If they do not match, update the application's token with the one from the yaml file. **Do not change the value the client key in the yaml file**.
 
-Create/Obtain the key to use for the client.
+To update the application's token, from the Rails console of the version 4 pod:
 
+    token = [paste client key from yaml file]
+    ExternalApp.find_by(name: 'Scholarsphere 4 Migration').api_tokens[0].update(token: token)
 
-    SS_CLIENT_KEY:         get this from version 4
-    AWS_REGION:            "us-east-1"
-    SS4_ENDPOINT:          DEFAULT_URL_HOST from version 4
-    AWS_SECRET_ACCESS_KEY: get this from version 4
-    AWS_ACCESS_KEY_ID:     get this from version 4
-    AWS_BUCKET:            "edu.psu.libraries.scholarsphere.migration"
 
 ## Phase 2: Deployment
 Timing: Any time before 16 Nov.
