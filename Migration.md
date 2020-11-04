@@ -18,7 +18,29 @@ Local testing can be done by running instances of both SS v.3 and SS v.4 locally
 
 Login to the production jobs server and update the `scholarsphere-client.yml` file.
 
-    vim /scholarsphere/
+    vim /scholarsphere/config_prod_new/scholarsphere/scholarsphere-client.yml
+
+From another terminal session, login to the current production version 4 deployment
+
+    KUBECONFIG=~/.kube/config-oidc-prod && export KUBECONFIG
+    kubens scholarsphere
+    kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
+
+From the pod'd shell, start a Rails console session
+
+    bundle exec rails c
+
+Print out the environment variables that correspond to the configuration settings in the client yaml file:
+
+    ENV['S3_ENDPOINT']
+    ENV['AWS_REGION']
+    ENV['SS4_ENDPOINT']
+    ENV['AWS_SECRET_ACCESS_KEY']
+    ENV['AWS_ACCESS_KEY_ID']
+    ENV['AWS_BUCKET']
+
+Verify/Update the yaml file on the version 3 jobs server as needed
+
 
     SHRINE_CACHE_PREFIX:   "cache"
     S3_ENDPOINT:           "https://s3.amazonaws.com"
