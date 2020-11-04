@@ -12,7 +12,7 @@ Borrowing on our previous experience with migrating to Fedora 4, and other migra
 
 Local testing can be done by running instances of both SS v.3 and SS v.4 locally and creating sample records in one to be migrated over to the other. Once the initial steps are complete, and migration functions in a local context, we can move into the QA environment and use duplicated content from production. The procedures developed in the QA environment will then be replicated in Scholarsphere production, with version 4 resources that will ultimately become the version 4 production instance.
 
-## Phase 1: Preparation
+## Phase 1: Before November 16th
 
 ### Update Scholarsphere Client Config
 
@@ -53,10 +53,7 @@ To update the application's token, from the Rails console of the version 4 pod:
 
 Write out any changes to `scholarsphere-client.yml`. If the file has changed, you will need to restart Resque, if not, you can proceed to deployment.
 
-
-To restart the Resque process on the jobs server, first verify there are no currently running jobs:
-
-https://scholarsphere.psu.edu/admin/queues/overview
+To restart the Resque process on the jobs server, first verify there are no currently running jobs in any queue https://scholarsphere.psu.edu/admin/queues/overview
 
 Exit out of any current Rails console sessions on the server, and get root access to restart the process:
 
@@ -69,21 +66,19 @@ Verify the processes have successfully restarted:
 
 You should see multiple processes, one for each worker configured in every queue.
 
-## Phase 2: Deployment
+If needed, tag and deploy the latest code from the main branch of the Scholarsphere 4 repo by following [Production Deployment](Production-Deployment).  Use the SHA of the commit or use a `4.0.0.betaN` where N is any number greater than zero. 
 
-For instructions on deployment refer to [Production Deployment](Production-Deployment)
+Run any tests, including test migrations, by following the steps below under _Migration_.
 
-### Deployments for Testing
-
-Prior to November 16th, there will be multiple deployments used for testing. These can be tagged with the SHA of the commit or use a `4.0.0.betaN` where N is any number greater than zero.
+## Phase 2: On November 16th
 
 ### Deploy 4.0.0
 
-On Monday, November 16th, during normal business hours, tag and deploy version 4.0.0 to production.
+During normal business hours, tag and deploy version 4.0.0 to production according to [Production Deployment](Production-Deployment).
 
-## Phase 3: Migration
+Perform some minimal tests, including migrating a few sample records to ensure everything is operating correctly.
 
-Timing: From 16 Nov. at 7 pm until 17 Nov. at 7 am
+**Now wait until 7 pm that evening**
 
 ### Prepare Version 4
 
@@ -96,7 +91,6 @@ Open a new terminal window or tmux session and obtain a list of production pods:
 Login to one of the two Rails pods:
 
     kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
-
 
 Remove any database data from any previous tests. **This will completely delete all data from the database**
 
@@ -133,6 +127,10 @@ Create a new Rails console session:
 Leave the Rails session open.
 
 ### Prepare Version 3
+
+Verify there are no currently running jobs in any queue https://scholarsphere.psu.edu/admin/queues/overview
+
+Put Scholarsphere 3 into "read-only" mode: https://github.com/psu-stewardship/scholarsphere/wiki/Read-Only-Mode
 
 Login to the psu-access terminal, and being a new tmux session to login to the Scholarpshere 3 production jobs server.
 
