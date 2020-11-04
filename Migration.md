@@ -208,6 +208,11 @@ Verify the migration completed by logging into the version 3 production jobs ser
 
 ### Make 4.0.0 Live
 
+Update DNS
+
+    scholarsphere.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
+
+
 Change `DEFAULT_URL_HOST` to the public-facing DNS name scholarsphere.psu.edu
 
     vault kv patch secret/app/scholarsphere/prod DEFAULT_URL_HOST=scholarsphere.psu.edu
@@ -226,18 +231,6 @@ Send out appropriate emails and messages. TODO: More to come here.
 ## Phase 4: Post-Release
 
 At this point, 4.0.0 is officially released and is available to the public.
-
-### DNS Updates
-
-TODO after Thurs Nov 5, change the sas records to libraries.psu.edu records that we control. Keep one for legacy, and one for scholarsphere 4
-
-Update DNS for scholarsphere.psu.edu from:
-
-    scholarsphere-lb.libraries.psu.edu IN A 146.186.106.173
-
-to:
-
-    scholarsphere-lb.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
 
 ### Updating Work Types
 
