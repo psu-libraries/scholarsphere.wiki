@@ -151,6 +151,8 @@ end
 
 Open a web page and visit the version 4 url, but don't login. You should begin to see work being migrated.
 
+Visit https://scholarsphere.k8s.libraries.psu.edu/dashboard/profile/edit and make sure admin mode is enabled. 
+
 Visit https://scholarsphere.k8s.libraries.psu.edu/admin/queues/overview and verify the jobs are queued and are completing successfully.
 
 At this point, you can stop and wait for the migration to finish, which will take a couple of hours.
