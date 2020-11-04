@@ -51,6 +51,23 @@ To update the application's token, from the Rails console of the version 4 pod:
     token = [paste client key from yaml file]
     ExternalApp.find_by(name: 'Scholarsphere 4 Migration').api_tokens[0].update(token: token)
 
+Write out any changes to `scholarsphere-client.yml`. If the file has changed, you will need to restart Resque, if not, you can proceed to deployment.
+
+
+To restart the Resque process on the jobs server, first verify there are no currently running jobs:
+
+https://scholarsphere.psu.edu/admin/queues/overview
+
+Exit out of any current Rails console sessions on the server, and get root access to restart the process:
+
+    sudo su -
+    systemctl restart resque
+
+Verify the processes have successfully restarted:
+
+    ps -aux | grep resque
+
+You should see multiple processes, one for each worker configured in every queue.
 
 ## Phase 2: Deployment
 Timing: Any time before 16 Nov.
