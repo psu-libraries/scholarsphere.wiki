@@ -1,6 +1,6 @@
 ## Pre-Flight Check
 
-You will be deploying the latest code in the main branch to production. Make sure you've done any additional testing that's required outside of the usual automated tests in CirclCI. Verify that there are no running CI builds and the most current build on the main branch is green.
+You will be deploying the latest code in the main branch to production. Make sure you've done any additional testing that's required outside of the usual automated tests in CircleCI. Verify that there are no running CI builds and the most current build on the main branch is green.
 
 ## Tag
 
@@ -48,9 +48,7 @@ https://github.com/psu-stewardship/scholarsphere-config/pulls
 
 Visit the [project page](https://argocd.k8s.libraries.psu.edu/applications/scholarsphere)
 
-Check the application's [details](https://argocd.k8s.libraries.psu.edu/applications/scholarsphere?resource=&operation=false&node=argoproj.io%2FApplication%2Fargocd%2Fscholarsphere%2F0)
-
-Under _App Details_ you should see _Images_. ScholarSphere should be running the new tag. You can filter to show only pods, and all pods should be green. 
+Check the application's [details](https://argocd.k8s.libraries.psu.edu/applications/scholarsphere?resource=&operation=false&node=argoproj.io%2FApplication%2Fargocd%2Fscholarsphere%2F0). Next to _Images_ you should see `scholarsphere:vX.Y.Z`. You can filter to show only pods, and all pods should be green. 
 
 ### kubectl 
 
