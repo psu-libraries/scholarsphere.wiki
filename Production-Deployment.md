@@ -48,17 +48,19 @@ Visit the [project page](https://argocd.k8s.libraries.psu.edu/applications/schol
 
 Check the application's [details](https://argocd.k8s.libraries.psu.edu/applications/scholarsphere?resource=&operation=false&node=argoproj.io%2FApplication%2Fargocd%2Fscholarsphere%2F0)
 
-Under App Details you should see Images: ScholarSphere should be running v0.0.0
-You can filter to show only pods, and all pods should be green. 
+Under _App Details_ you should see _Images_. ScholarSphere should be running the new tag. You can filter to show only pods, and all pods should be green. 
 
 ### kubectl 
-make sure you're using the prod context for kubectl (https://sites.psu.edu/dltdocs/?p=4954)
-change to the scholarsphere namespace 
+
+Make sure you're using the prod context for kubectl (https://sites.psu.edu/dltdocs/?p=4954)
+
+Change to the scholarsphere namespace and get a listing of pods: 
 
     kubens scholarsphere
     kubectl get pods -l app.kubernetes.io/name=scholarsphere -o custom columns=NAME:.metadata.name,STATUS:.status.phase,IMAGE:'.spec.containers[0].image'
 
-
 ### curl
+
+The old-fashioned way:
 
    curl --silent https://scholarsphere.k8s.libraries.psu.edu/health/all.json | jq 
