@@ -230,7 +230,7 @@ Perform a rolling restart to have the pods pickup the new config
     kubectl rollout restart deployment/scholarsphere
     kubectl rollout status deployment/scholarsphere
 
-Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance. **Note: It may take up to 5 minutes for this process**
+Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance. **Note: This process can take up to 5 minutes**
 
 ### Make Announcements
 
