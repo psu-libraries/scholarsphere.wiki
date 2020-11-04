@@ -4,6 +4,8 @@ You will be deploying the latest code in the main branch to production. Make sur
 
 ## Tag
 
+This can be done the day before the deployment, if needed.
+
 From your local terminal:
 
     git pull origin main
@@ -13,7 +15,7 @@ Create a tag for the release. Tags should follow the regex `/v\d+/\d+\d+*/`
     git tag -a vX.Y.Z -m "Tagging X.Y.Z release"
     git push --tags
 
-Check the CI build page and verify a _release-image_ job is running. Once that's done, check the scholarpshere-config page for a PR https://github.com/psu-stewardship/scholarsphere-config/pulls
+Check the CI build page and verify a _release-image_ job is running. Once that's done, check the [scholarpshere-config repo for a PR](https://github.com/psu-stewardship/scholarsphere-config/pulls)
 
 When you're ready to perform the deploy, proceed to merging the PR.
 
