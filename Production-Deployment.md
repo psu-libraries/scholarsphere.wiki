@@ -21,7 +21,7 @@ git push -u origin v0.0.0
 gh pr create
 ```
 
-Merge PR from `scholarsphere-config` repo
+Merge PR from `scholarsphere-config` repo (https://github.com/psu-stewardship/scholarsphere-config/pulls)
 
 #### Once Merged, Validate the deployment
 * Project Page: https://argocd.k8s.libraries.psu.edu/applications/scholarsphere
