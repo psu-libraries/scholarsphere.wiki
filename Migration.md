@@ -14,20 +14,20 @@ Local testing can be done by running instances of both SS v.3 and SS v.4 locally
 
 ## Phase 1: Preparation
 
-### Scholarsphere 3
+### Update Scholarsphere Client Config
 
-If necessary, sync the latest production data to QA or Stage. You will also need to set the `REPOSITORY_FILESTORE_HOST` under `application.yml` to the production location, "https://scholarsphere.psu.edu/binaries". This is so the synced data will resolve to the prod location and not qa.
+Login to the production jobs server and update the `scholarsphere-client.yml` file.
 
-Configure `scholarsphere-client.yml`
+    vim /scholarsphere/
 
     SHRINE_CACHE_PREFIX:   "cache"
     S3_ENDPOINT:           "https://s3.amazonaws.com"
     SS_CLIENT_SSL:         "false"
-    SS_CLIENT_KEY:         "xxxxxxx"
+    SS_CLIENT_KEY:         get this from version 4
     AWS_REGION:            "us-east-1"
-    SS4_ENDPOINT:          "https://scholarsphere-migration.dsrd.libraries.psu.edu/api/v1"
-    AWS_SECRET_ACCESS_KEY: "xxxxxxx"
-    AWS_ACCESS_KEY_ID:     "xxxxxxx"
+    SS4_ENDPOINT:          DEFAULT_URL_HOST from version 4
+    AWS_SECRET_ACCESS_KEY: get this from version 4
+    AWS_ACCESS_KEY_ID:     get this from version 4
     AWS_BUCKET:            "edu.psu.libraries.scholarsphere.migration"
 
 ## Phase 2: Deployment
