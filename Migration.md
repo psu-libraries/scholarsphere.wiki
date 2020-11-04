@@ -212,14 +212,10 @@ Change `DEFAULT_URL_HOST` to the public-facing DNS name scholarsphere.psu.edu
 
     vault kv patch secret/app/scholarsphere/prod DEFAULT_URL_HOST=scholarsphere.psu.edu
 
-Delete the pods one at a time to pick up the new config 
+Perform a rolling restart to have the pods pickup the new config
 
-    kubectl get pods -l app.kubernetes.io/name=scholarsphere
-    kubectl delete pod {{ hash}}
-
-Wait for it to become healthy again (TODO: how do we know it's healthy?)
-
-    kubectl delete pod {{ hash 2 }}
+    kubectl rollout restart deployment/scholarsphere
+    kubectl rollout status deployment/scholarsphere
 
 Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance.
 
