@@ -21,9 +21,10 @@ git push -u origin v0.0.0
 gh pr create
 ```
 
+#### Merge PR
 Merge PR from `scholarsphere-config` repo (https://github.com/psu-stewardship/scholarsphere-config/pulls)
 
-#### Once Merged, Validate the deployment
+#### Validate Deployment
 * Project Page: https://argocd.k8s.libraries.psu.edu/applications/scholarsphere
 * App Details: https://argocd.k8s.libraries.psu.edu/applications/scholarsphere?resource=&operation=false&node=argoproj.io%2FApplication%2Fargocd%2Fscholarsphere%2F0
 Under App Details you should see Images: ScholarSphere should be running v0.0.0
