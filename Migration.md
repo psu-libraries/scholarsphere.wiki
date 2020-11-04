@@ -192,42 +192,56 @@ Scholarsphere::Migration::Resource.where(model: 'Collection').map do |resource|
 end
 ```
 
-Open a web page and visit the version 4 url, but don't login. You should begin to see work being migrated.
+Open a web page and visit the version 4 url, but don't login. You should begin to see works being migrated.
 
-Visit https://scholarsphere.k8s.libraries.psu.edu/dashboard/profile/edit and make sure admin mode is enabled. 
+Verify the migration jobs are running on the version 3 instance https://scholarsphere.psu.edu/admin/queues/overview
 
-Visit https://scholarsphere.k8s.libraries.psu.edu/admin/queues/overview and verify the jobs are queued and are completing successfully.
+**Stop. Wait until the maintenance window the following day**
 
-At this point, you can stop and wait for the migration to finish, which will take a couple of hours.
+## Phase 3: November 17th Maintenance Window
 
-## Phase 4: Post-Migration
+### Verify Migration
 
-Timing: From 17 Nov. at 7 am until TBD
+Verify the migration completed by logging into the version 3 production jobs server.
 
-Change `DEFAULT_URL_HOST` to scholarsphere.psu.edu
-during the migration we use the name `scholarsphere.k8s.libraries.psu.edu` 
-```
-vault kv patch secret/app/scholarsphere/prod DEFAULT_URL_HOST=scholarsphere.psu.edu
-```
+    TODO: verification steps here
+
+### Make 4.0.0 Live
+
+Change `DEFAULT_URL_HOST` to the public-facing DNS name scholarsphere.psu.edu
+
+    vault kv patch secret/app/scholarsphere/prod DEFAULT_URL_HOST=scholarsphere.psu.edu
 
 Delete the pods one at a time to pick up the new config 
-```
-kubectl get pods -l app.kubernetes.io/name=scholarsphere
-kubectl delete pod {{ hash}}
-# wait for it to become healthy
-kubectl delete pod {{ hash 2 }}
-```
 
+    kubectl get pods -l app.kubernetes.io/name=scholarsphere
+    kubectl delete pod {{ hash}}
 
-TODO after Thurs Nov 5, change the sas records to libraries.psu.edu records that we control. keep one for legacy, and one for scholarsphere 4
-* update DNS for scholarsphere.psu.edu from:
-```
-scholarsphere-lb.libraries.psu.edu IN A 146.186.106.173
-```
+Wait for it to become healthy again (TODO: how do we know it's healthy?)
+
+    kubectl delete pod {{ hash 2 }}
+
+Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance.
+
+### Make Announcements
+
+Send out appropriate emails and messages. TODO: More to come here.
+
+## Phase 4: Post-Release
+
+At this point, 4.0.0 is officially released and is available to the public.
+
+### DNS Updates
+
+TODO after Thurs Nov 5, change the sas records to libraries.psu.edu records that we control. Keep one for legacy, and one for scholarsphere 4
+
+Update DNS for scholarsphere.psu.edu from:
+
+    scholarsphere-lb.libraries.psu.edu IN A 146.186.106.173
+
 to:
-```
-scholarsphere-lb.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
-```
+
+    scholarsphere-lb.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
 
 ### Updating Work Types
 
