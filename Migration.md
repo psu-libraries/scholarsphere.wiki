@@ -20,31 +20,35 @@ Login to the production jobs server and update the `scholarsphere-client.yml` fi
 
     vim /scholarsphere/config_prod_new/scholarsphere/scholarsphere-client.yml
 
+Verify the current default settings:
+
+    SHRINE_CACHE_PREFIX:   "cache"
+    S3_ENDPOINT:           "https://s3.amazonaws.com"
+    SS_CLIENT_SSL:         "false"
+    SS4_ENDPOINT:          "https://scholarsphere.k8s.libraries.psu.edu/api/v1"
+
 From another terminal session, login to the current production version 4 deployment
 
     KUBECONFIG=~/.kube/config-oidc-prod && export KUBECONFIG
     kubens scholarsphere
     kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
-From the pod'd shell, start a Rails console session
+From the pod's shell, start a Rails console session
 
     bundle exec rails c
 
-Print out the environment variables that correspond to the configuration settings in the client yaml file:
+Print out the AWS environment variables that correspond to the configuration settings in the client yaml file:
 
-    ENV['S3_ENDPOINT']
     ENV['AWS_REGION']
-    ENV['SS4_ENDPOINT']
     ENV['AWS_SECRET_ACCESS_KEY']
     ENV['AWS_ACCESS_KEY_ID']
     ENV['AWS_BUCKET']
 
-Verify/Update the yaml file on the version 3 jobs server as needed
+Verify/Update the yaml file on the version 3 jobs server as needed.
+
+Create/Obtain the key to use for the client.
 
 
-    SHRINE_CACHE_PREFIX:   "cache"
-    S3_ENDPOINT:           "https://s3.amazonaws.com"
-    SS_CLIENT_SSL:         "false"
     SS_CLIENT_KEY:         get this from version 4
     AWS_REGION:            "us-east-1"
     SS4_ENDPOINT:          DEFAULT_URL_HOST from version 4
