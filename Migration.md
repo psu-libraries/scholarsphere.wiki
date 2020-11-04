@@ -71,7 +71,7 @@ You should see multiple processes, one for each worker configured in every queue
 
 ## Phase 2: Deployment
 
-For instructions on deployment refer to Production-Deployment
+For instructions on deployment refer to [Production Deployment](Production-Deployment)
 
 ### Deployments for Testing
 
