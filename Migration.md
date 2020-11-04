@@ -126,6 +126,14 @@ Create a new Rails console session:
 
 Leave the Rails session open.
 
+### Remove Data from S3
+
+1. Login to Penn State's AWS portal: http://login.aws.psu.edu/
+2. Go to Storage > S3
+3. Select the `edu.psu.libraries.scholarsphere.prod` bucket
+4. Select all directories that are present in the bucket
+5. Click "Delete"
+
 ### Prepare Version 3
 
 Verify there are no currently running jobs in any queue https://scholarsphere.psu.edu/admin/queues/overview
