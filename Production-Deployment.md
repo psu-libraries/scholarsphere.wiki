@@ -1,7 +1,7 @@
 ## Production Release 
 #### Create a git tag
 1.  git tag should be made from `main` branch. the ref needs to have a green CI build (meaning it's artifact was pushed to harbor)
-2. git tag should follow the following regex. `/v\d+/\d+\d+$/` if we need to make changes to this regex, we should update CI to reflect that. 
+2. git tag should follow the following regex. `/v\d+/\d+\d+*/` if we need to make changes to this regex, we should update CI to reflect that. 
 On a tag event CI will re-tag the previously validated image, with the git tag.
 
 
