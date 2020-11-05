@@ -88,13 +88,12 @@ Open a new terminal window or tmux session and obtain a list of production pods:
     kubens scholarsphere
     kubectl get pods
 
-Login to one of the two Rails pods:
+Login to the Rails pod:
 
     kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
 Remove any database data from any previous tests. **This will completely delete all data from the database**
 
-    bundle exec rails c
     DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rake db:schema:load
 
 Start a new Rails console session:
@@ -106,6 +105,10 @@ From the console, remove any Solr index data:
     Blacklight.default_index.connection.delete_by_query('*:*')
     Blacklight.default_index.connection.commit
 
+Verify there are no records
+
+    Blacklight.default_index.connection.get 'select', :params => {:q => '*:*'}
+
 Exit out both the Rails console and pod shell, returning to your local shell, and restart the application by deleting both the running Rails pods:
 
     kubectl delete po -l app.kubernetes.io/name=scholarsphere
@@ -116,7 +119,7 @@ Verify that the pods have been restarted:
 
 You should see two new pods in the list with a recent value for `AGE`.
 
-Login to one of the newly restarted Rails pods:
+Log back into the newly restarted Rails pod:
 
     kubectl exec -it deployment/scholarsphere -- /app/bin/vaultshell
 
