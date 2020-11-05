@@ -228,6 +228,11 @@ Look at the messages for any failed migrations, or where the client status is ni
     Scholarsphere::Migration::Resource.where(client_status: nil).map(&:exception)
     Scholarsphere::Migration::Resource.where(client_status: 500).map(&:exception)
 
+Nil status are usually RSolr errors, and these can simply be rerun:
+
+    Scholarsphere::Migration::Resource.where(client_status: nil).map do |resource|
+      Scholarsphere::Migration::Job.perform_later(resource)
+    end
 
 
 ### Make 4.0.0 Live
