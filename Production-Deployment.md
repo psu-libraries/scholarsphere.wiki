@@ -57,7 +57,7 @@ Make sure you're using the prod context for kubectl (https://sites.psu.edu/dltdo
 Change to the scholarsphere namespace and get a listing of pods: 
 
     kubens scholarsphere
-    kubectl get pods -l app.kubernetes.io/name=scholarsphere -o custom columns=NAME:.metadata.name,STATUS:.status.phase,IMAGE:'.spec.containers[0].image'
+    kubectl get pods -l app.kubernetes.io/name=scholarsphere -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,IMAGE:'.spec.containers[0].image'
 
 ### curl
 
