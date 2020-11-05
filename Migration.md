@@ -209,13 +209,26 @@ Verify the migration jobs are running on the version 3 instance https://scholars
 
 **Stop. Wait until the maintenance window the following day**
 
+Estimated time to complete the migration is 5 hours.
+
 ## Phase 3: November 17th Maintenance Window
 
 ### Verify Migration
 
-Verify the migration completed by logging into the version 3 production jobs server.
+Verify the migration completed by checking the [resque queue](https://scholarsphere.psu.edu/admin/queues/overview) on the version 3 production jobs server. There should be no currently running jobs. Take note of any failures. We'll reprocess these later.
 
-    TODO: verification steps here
+Login to the productions job server for version 3 and start a new rails console session. Alternatively, you can repoen the tmux session from last night.
+
+Get a listing of the status responses from the version 4 client:
+
+    Scholarsphere::Migration::Resource.select(:client_status).distinct.map(&:client_status)
+
+Look at the messages for any failed migrations, or where the client status is nil, or anything _other_ than 200, 201, or 422.
+
+    Scholarsphere::Migration::Resource.where(client_status: nil).map(&:exception)
+    Scholarsphere::Migration::Resource.where(client_status: 500).map(&:exception)
+
+
 
 ### Make 4.0.0 Live
 
