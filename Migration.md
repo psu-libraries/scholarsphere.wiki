@@ -230,10 +230,15 @@ Look at the messages for any failed migrations, or where the client status is ni
 
 Nil status are usually RSolr errors, and these can simply be rerun:
 
-    Scholarsphere::Migration::Resource.where(client_status: nil).map do |resource|
-      Scholarsphere::Migration::Job.perform_later(resource)
-    end
+``` ruby
+Scholarsphere::Migration::Resource.where(client_status: nil).map do |resource|
+  Scholarsphere::Migration::Job.perform_later(resource)
+end
+```
 
+Any remaining nil statuses should be `Ldp::Gone` errors and can be ignored.
+
+The remaining 500 errors will need to be fixed in post-migration
 
 ### Make 4.0.0 Live
 
