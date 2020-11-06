@@ -279,3 +279,8 @@ From the v.3 source application's console:
 Copy the resulting csv file to the v.4 instance and run
 
     bundle exec rake migration:statistics[statistics.csv]
+
+
+### Configure Legacy ScholarSphere
+
+Open up `/opt/heracles/deploy/scholarsphere/current/config/application.yml` and change `service_instance` to be `scholarsphere-3.libraries.psu.edu`
