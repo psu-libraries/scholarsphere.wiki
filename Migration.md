@@ -288,12 +288,31 @@ See https://github.com/psu-stewardship/scholarsphere-4/issues/670
 
 From the v.3 source application's console:
 
-    > Scholarsphere::Migration::Statistics.call
+    Scholarsphere::Migration::Statistics.call
 
-Copy the resulting csv file to the v.4 instance and run
+This will take several minutes. Afterwards, copy the file to your local account and gzip it:
 
+    cp statistics.csv /tmp
+    exit
+    cp /tmp/statistics.csv .
+    gzip statistics.csv
+
+You should now have a file named statistics.csv.gz in your local account. Copy that to your laptop via scp, then copy to up to one of the scholarsphere pods:
+
+    kubectl get pods
+    kubectl cp ~/Downloads/statistics.csv.gz scholarsphere-xxxxxxxx-yyyyy:/app
+
+Log into the pod:
+
+    kubectl exec -it scholarsphere-xxxxxxxx-yyyyy /bin/bash
+
+Run the rake taks to import the statistics:
+
+    source /vault/secrets/config
+    gunzip statistics.csv.gz 
     bundle exec rake migration:statistics[statistics.csv]
 
+This will enqueue several thousand jobs to update each statistic. You can follow along from the (Sidekiq queue)[https://scholarsphere.k8s.libraries.psu.edu/admin/sidekiq/]
 
 ### Configure Legacy ScholarSphere
 
