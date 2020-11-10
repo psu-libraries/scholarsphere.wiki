@@ -96,9 +96,17 @@ Remove any database data from any previous tests. **This will completely delete 
 
     DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rake db:schema:load
 
+Re-seed the database with the required groups
+
+    bundle exec rake db:seed
+
 Start a new Rails console session:
 
     bundle exec rails c
+
+Verify the groups were created
+
+    Group.all
 
 From the console, remove any Solr index data:
 
