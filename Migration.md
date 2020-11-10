@@ -312,7 +312,7 @@ Run the rake taks to import the statistics:
     gunzip statistics.csv.gz 
     bundle exec rake migration:statistics[statistics.csv]
 
-This will enqueue several thousand jobs to update each statistic. You can follow along from the (Sidekiq queue)[https://scholarsphere.k8s.libraries.psu.edu/admin/sidekiq/]
+This will enqueue several thousand jobs to update each statistic. You can follow along from the [Sidekiq queue](https://scholarsphere.k8s.libraries.psu.edu/admin/sidekiq/)
 
 ### Configure Legacy ScholarSphere
 
