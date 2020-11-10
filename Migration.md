@@ -153,6 +153,12 @@ Put Scholarsphere 3 into "read-only" mode: https://github.com/psu-stewardship/sc
 
 Login to the psu-access terminal, and being a new tmux session to login to the Scholarpshere 3 production jobs server.
 
+Check the swap status. If there isn't the full amount, reset it:
+
+    sudo su -
+    swapoff -a
+    swapon -a
+
 Start a new Rails console session on the jobs server:
 
     sudo su - deploy
@@ -246,7 +252,7 @@ end
 
 Any remaining nil statuses should be `Ldp::Gone` errors and can be ignored.
 
-The remaining 500 errors will need to be fixed in post-migration
+The remaining 500 errors will need to be fixed in post-migration. As of our most recent test migration, there are 27 records with 500 errors.
 
 ### Make 4.0.0 Live
 
