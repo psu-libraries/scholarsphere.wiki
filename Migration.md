@@ -259,7 +259,7 @@ The remaining 500 errors will need to be fixed in post-migration. As of our most
 Using the existing featured works in version 3, create a list of featured works from the version 4 console:
 
 ``` ruby
-LegacyIdentifier.where(old_id: ['6dj52w505v', '41n79h518r', 'j3t945s668']).map do |id|
+LegacyIdentifier.where(old_id: ['j3t945s668', '41n79h518r', '6dj52w505v']).map do |id|
   FeaturedResource.create(resource_uuid: id.resource.uuid, resource: id.resource)
 end
 ```
