@@ -268,7 +268,7 @@ end
 
 Update DNS
 
-    scholarsphere.libraries.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
+    scholarsphere.psu.edu IN CNAME ingress-prod.vmhost.psu.edu
 
 
 Change `DEFAULT_URL_HOST` to the public-facing DNS name scholarsphere.psu.edu
@@ -281,6 +281,11 @@ Perform a rolling restart to have the pods pickup the new config
     kubectl rollout status deployment/scholarsphere
 
 Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance. **Note: This process can take up to 5 minutes**
+
+
+### Configure Legacy ScholarSphere
+
+On the ScholarSphere 3 VMs, Open up `/opt/heracles/deploy/scholarsphere/current/config/application.yml` and change `service_instance` to be `scholarsphere-3.libraries.psu.edu` and restart the application
 
 ### Make Announcements
 
@@ -324,6 +329,3 @@ Run the rake taks to import the statistics:
 
 This will enqueue several thousand jobs to update each statistic. You can follow along from the [Sidekiq queue](https://scholarsphere.k8s.libraries.psu.edu/admin/sidekiq/)
 
-### Configure Legacy ScholarSphere
-
-Open up `/opt/heracles/deploy/scholarsphere/current/config/application.yml` and change `service_instance` to be `scholarsphere-3.libraries.psu.edu`
