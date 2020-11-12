@@ -298,6 +298,12 @@ Restart Resque on jobs
 
     systemctl restart resque
 
+### Clear Cron on Version 3 Hosts
+
+Using Capistrano, we can clear out the crontabs on our version 3 hosts.
+
+    bundle exec cap prod whenever:clear_crontab
+
 ### Make Announcements
 
 Send out appropriate emails and messages. TODO: More to come here.
