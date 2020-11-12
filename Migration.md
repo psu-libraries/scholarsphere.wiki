@@ -285,7 +285,18 @@ Verify https://scholarsphere.psu.edu is the new version 4.0.0 instance. **Note: 
 
 ### Configure Legacy ScholarSphere
 
-On the ScholarSphere 3 VMs, Open up `/opt/heracles/deploy/scholarsphere/current/config/application.yml` and change `service_instance` to be `scholarsphere-3.libraries.psu.edu` and restart the application
+On all three production VMS (web1, web2, jobs1), change `service_instance` to be `scholarsphere-3.libraries.psu.edu`
+
+    vim /opt/heracles/deploy/scholarsphere/current/config/application.yml
+
+Restart apache on the web VMs
+
+    sudo su -
+    systemctl restart httpd
+
+Restart Resque on jobs
+
+    systemctl restart resque
 
 ### Make Announcements
 
