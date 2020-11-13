@@ -238,10 +238,11 @@ Get a listing of the status responses from the version 4 client:
 
     Scholarsphere::Migration::Resource.select(:client_status).distinct.map(&:client_status)
 
-Look at the messages for any failed migrations, or where the client status is nil, or anything _other_ than 200, 201, or 422.
+Look at the messages for any failed migrations, or where the client status is nil, or anything _other_ than 200, 201, or 303.
 
     Scholarsphere::Migration::Resource.where(client_status: nil).where.not(model: 'FileSet').map(&:exception)
     Scholarsphere::Migration::Resource.where(client_status: 500).where.not(model: 'FileSet').map(&:message).uniq
+    Scholarsphere::Migration::Resource.where(client_status: 422).where.not(model: 'FileSet').map(&:message)
 
 Nil status are usually RSolr errors, and these can simply be rerun:
 
@@ -262,6 +263,24 @@ end
 ```
 
 The remaining 500 errors should be `ActionController::UrlGenerationError` and will need to be fixed in post-migration. As of our most recent test migration, there are 16 of these.
+
+422 errors are usually all collections that don't have all the works they need. First, try rerunning the jobs:
+
+``` ruby
+Scholarsphere::Migration::Resource.where(client_status: 422).where.not(model: 'FileSet').map do |resource|
+  Scholarsphere::Migration::Job.perform_later(resource)
+end
+```
+
+ These should all be in the 500 errors above. You can generate a report for these:
+
+``` ruby
+Scholarsphere::Migration::Resource.where(client_status: 422).where.not(model: 'FileSet').map do |resource|
+  { model: resource.model, pid: resource.pid, message: resource.message }
+end
+
+File.write('422-report.json', _.to_json)
+```
 
 ### Create Feature Works
 
