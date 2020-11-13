@@ -191,7 +191,8 @@ ExternalApp.find_or_create_by(name: 'Scholarsphere 4 Migration') do |app|
 end
 ```
 
-Return to the Rails console for the **version 3 instance**, and update the list of works and collections to be migrated:
+Return to the Rails console for the **version 3 instance**, and update the list of works and collections to be migrated.
+Note: File sets are also included in this list even though their files are migrated with the works. They are added as records to the database so that we can verify their checksums at a later date.
 
 ``` ruby
 ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection,FileSet', rows: 1_000_000, fl: ['id', 'has_model_ssim']).map do |hit|
