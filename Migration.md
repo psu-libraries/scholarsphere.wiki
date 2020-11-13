@@ -194,7 +194,7 @@ end
 Return to the Rails console for the **version 3 instance**, and update the list of works and collections to be migrated:
 
 ``` ruby
-ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection', rows: 20_000, fl: ['id', 'has_model_ssim']).map do |hit|
+ActiveFedora::SolrService.query('{!terms f=has_model_ssim}GenericWork,Collection,FileSet', rows: 1_000_000, fl: ['id', 'has_model_ssim']).map do |hit|
   Scholarsphere::Migration::Resource.find_or_create_by(pid: hit.id, model: hit.model)
 end
 ```
