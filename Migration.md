@@ -240,20 +240,28 @@ Get a listing of the status responses from the version 4 client:
 
 Look at the messages for any failed migrations, or where the client status is nil, or anything _other_ than 200, 201, or 422.
 
-    Scholarsphere::Migration::Resource.where(client_status: nil).map(&:exception)
-    Scholarsphere::Migration::Resource.where(client_status: 500).map(&:exception)
+    Scholarsphere::Migration::Resource.where(client_status: nil).where.not(model: 'FileSet').map(&:exception)
+    Scholarsphere::Migration::Resource.where(client_status: 500).where.not(model: 'FileSet').map(&:message).uniq
 
 Nil status are usually RSolr errors, and these can simply be rerun:
 
 ``` ruby
-Scholarsphere::Migration::Resource.where(client_status: nil, model: 'GenericWork').map do |resource|
+Scholarsphere::Migration::Resource.where(client_status: 500).where.not(model: 'FileSet').map do |resource|
   Scholarsphere::Migration::Job.perform_later(resource)
 end
 ```
 
 Any remaining nil statuses should be `Ldp::Gone` errors and can be ignored.
 
-The remaining 500 errors will need to be fixed in post-migration. As of our most recent test migration, there are 27 records with 500 errors.
+Re-run the 500 errors as well, but this will not fix all of them:
+
+``` ruby
+Scholarsphere::Migration::Resource.where(client_status: 500).where.not(model: 'FileSet').map do |resource|
+  Scholarsphere::Migration::Job.perform_later(resource)
+end
+```
+
+The remaining 500 errors should be `ActionController::UrlGenerationError` and will need to be fixed in post-migration. As of our most recent test migration, there are 16 of these.
 
 ### Create Feature Works
 
