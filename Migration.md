@@ -246,7 +246,7 @@ Look at the messages for any failed migrations, or where the client status is ni
 Nil status are usually RSolr errors, and these can simply be rerun:
 
 ``` ruby
-Scholarsphere::Migration::Resource.where(client_status: nil).map do |resource|
+Scholarsphere::Migration::Resource.where(client_status: nil, model: 'GenericWork').map do |resource|
   Scholarsphere::Migration::Job.perform_later(resource)
 end
 ```
