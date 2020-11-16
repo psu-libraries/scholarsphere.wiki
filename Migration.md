@@ -141,9 +141,10 @@ Leave the Rails session open.
 
 1. Login to Penn State's AWS portal: http://login.aws.psu.edu/
 2. Go to Storage > S3
-3. Select the `edu.psu.libraries.scholarsphere.prod` bucket
-4. Select all directories that are present in the bucket
-5. Click "Delete"
+3. Select the `edu.psu.libraries.scholarsphere.prod` bucket with the radio button
+4. Choose "Empty"
+
+Make sure the empty operation completes before adding data into the bucket. Click into the bucket, make sure it's empty. click "show versions" and make sure versions are gone, too
 
 ### Prepare Version 3
 
