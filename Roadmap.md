@@ -9,4 +9,4 @@ ScholarSphere is an actively developed institutionally repository. The table bel
 | Work Thumbnails                  | 4.2.x            |
 | Export Usage Statistics as `csv` | 4.3.x            | 
 | Version-Specific DOIs            | 4.3.x            |
-| OIA-MPH Endpoint                 | 4.3.x            |
+| OIA-PMH Endpoint                 | 4.3.x            |
