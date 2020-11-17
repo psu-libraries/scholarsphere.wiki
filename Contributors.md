@@ -3,7 +3,7 @@
 
 ## Development
 
-Dann Bohn, Dan Coughlin, Eric Durante, Seth Erickson, Brianna Ezray, Binky Lush, Ryan Schenk, Adam Wead
+Dann Bohn, Dan Coughlin, Eric Durante, Seth Erickson, Briana Ezray, Binky Lush, Ryan Schenk, Adam Wead
 
 ## Curation
 
