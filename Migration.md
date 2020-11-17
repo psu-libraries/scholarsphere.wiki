@@ -293,6 +293,10 @@ LegacyIdentifier.where(old_id: ['j3t945s668', '41n79h518r', '6dj52w505v']).map d
 end
 ```
 
+### Re-index Works
+
+    bundle exec rake solr:reindex_works
+
 ### Make 4.0.0 Live
 
 Update DNS
