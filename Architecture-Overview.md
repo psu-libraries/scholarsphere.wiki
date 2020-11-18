@@ -75,3 +75,5 @@ Works have one of three visibility levels that affect whether files and metadata
 ## Embargoes
 
 Depositors may request to publish their work under an embargo. During the duration of the embargo, the metadata records of the work's published versions are publicly accessible however the associated files are restricted. (The web page for the work is public, but the files will not be downloadable). When the embargo expires, the files are accessible according to the sork's visibility settings (see above).
+
+Embargoed works are accessible but they are not indexed, which means they won't appear in search results.
