@@ -31,6 +31,21 @@ Examples of things you might want to do
     docker-compose exec web bundle install
     docker-compose exec web rails c
 
+### RSpec
+
+You can run the entire test suite within a container:
+
+    docker-compose exec web bash
+    bundle exec rake solr:init
+    export RAILS_ENV=test
+    bundle exec rspec
+
+To run a specific test outside of the container:
+
+    docker-compose exec -e RAILS_ENV=test web bundle exec rspec path/to/spec
+
+Note: you may need to run `rake solr:init` prior to this.
+
 ## Logs
 
 By default docker-compose will run foregrounded, and all the logs will be smashed together. I like to run in daemon mode, and then look at the logs on a service by service basis.
