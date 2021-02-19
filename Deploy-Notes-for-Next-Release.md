@@ -31,6 +31,9 @@ Migrate authorships
 
 Verify there were no errors and authorships were created with `Authorship.count`. Check the urls for duplicate creators, such as https://scholarsphere.psu.edu/resources/eb0c7fc5-4ea5-49db-aac3-40260e83f500
 
+Truncate the searches table
+
+    ActiveRecord::Base.connection.execute('TRUNCATE searches')
     quit
 
 From the shell, reindex everything
