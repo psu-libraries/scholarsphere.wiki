@@ -39,6 +39,16 @@ Run the migration:
 
 Reload the example record and there should now be versions with a `:create` action.
 
+### Remove Unidentified Actors
+
+    AuthorshipMigration::RemoveBadActors.call
+
+Verify:
+
+    Actor.where(psu_id: nil, orcid: nil)
+
+### Cleanup
+
 From the shell, reindex everything
 
     bundle exec rake solr:reindex_all
