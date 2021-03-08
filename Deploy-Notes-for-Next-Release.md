@@ -24,9 +24,20 @@ Launch the rails console
 
     bundle exec rails c
 
-Migrate file versions:
+### Migrate file versions
 
+Grab an example record:
 
+    work_version = WorkVersion.where('version_number > 1').last
+    work_version.file_version_memberships[0].versions
+
+Should be an empty set, or have no records with a `:create` action.
+
+Run the migration:
+
+    AuthorshipMigration::FileVersionMembershipMigration.migrate_all_file_version_memberships
+
+Reload the example record and there should now be versions with a `:create` action.
 
 From the shell, reindex everything
 
