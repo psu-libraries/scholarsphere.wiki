@@ -47,7 +47,10 @@ Verify:
 
     Actor.where(psu_id: nil, orcid: nil)
 
-### Cleanup
+### Delete and Reindex
+
+    require 'scholarsphere/cleaner'
+    Scholarsphere::Cleaner.clean_solr
 
 From the shell, reindex everything
 
