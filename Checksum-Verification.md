@@ -18,24 +18,24 @@ Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS N
 end
 ```
 
-    
+### Find Blank Files
 
+These are files that were uploaded via Box but were never ingested due to timeout issues.
 
 ``` ruby
-def find_file(id)
-  FileSet.find(id)
-rescue Ldp::Gone
-  puts "Gone: #{id}"
-end
-
-missing_checksums = []
-Scholarsphere::Migration::Resource.where(model: 'FileSet').each do |resource|
-  fs = find_file(resource.pid)
-  missing_checksums << resource.pid unless fs.try(:original_checksum).present?
+Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS NULL').each do |resource|
+  begin
+    resource.update(exception: 'ArgumentError', error: 'original_file is nil') if FileSet.find(resource.pid).original_file.nil?
+  rescue StandardError => e
+    puts "Failed to update #{resource.pid}: #{e.message}"
+  end
 end
 ```
 
-  
+### MD5 Checksums
 
-
+``` ruby
+Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS NULL').each do |resource|
+  FileSet.find(resource.pid).original_checksum
+end
 ```
