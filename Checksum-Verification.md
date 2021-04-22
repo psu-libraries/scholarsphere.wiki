@@ -39,3 +39,7 @@ Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS N
   FileSet.find(resource.pid).original_checksum
 end
 ```
+
+## Compare Checksums
+
+See https://teppen.io/2018/06/23/aws_s3_etags/
