@@ -14,8 +14,8 @@ end
 
 missing_checksums = []
 Scholarsphere::Migration::Resource.where(model: 'FileSet').each do |resource|
-  fs = find_file(resource.id)
-  missing_checksums << resource.id unless fs.try(:original_checksum).present?
+  fs = find_file(resource.pid)
+  missing_checksums << resource.pid unless fs.try(:original_checksum).present?
 end
 ```
 
