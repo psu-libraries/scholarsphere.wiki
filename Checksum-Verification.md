@@ -6,6 +6,21 @@ While the etag verification process can be used for other purposes, it will not 
 
 ## Getting Fits Checksums
 
+### Find Deleted Files
+
+``` ruby
+Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS NULL').each do |resource|
+  begin
+    FileSet.find(resource.pid)
+  rescue Ldp::Gone
+    resource.update(exception: 'Ldp::Gone', error: nil)
+  end
+end
+```
+
+    
+
+
 ``` ruby
 def find_file(id)
   FileSet.find(id)
