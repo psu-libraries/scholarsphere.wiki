@@ -10,6 +10,7 @@ While the etag verification process can be used for other purposes, it will not 
 def find_file(id)
   FileSet.find(id)
 rescue Ldp::Gone
+  puts "Gone: #{id}"
 end
 
 missing_checksums = []
