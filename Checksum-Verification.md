@@ -40,6 +40,34 @@ Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS N
 end
 ```
 
+### Get Etag
+
+``` ruby
+class EtagError < StandardError; end
+
+def update_file_set(resource)
+  url = URI("https://scholarsphere.psu.edu/api/public")
+
+  https = Net::HTTP.new(url.host, url.port)
+  https.use_ssl = true
+
+  request = Net::HTTP::Post.new(url)
+  request["x-api-key"] = ENV['SS4_API_KEY']
+  request["Content-Type"] = "application/json"
+  request.body = "{\"query\":\"{\\n  file(pid: \\\"#{resource.pid}\\\") {\\n    etag\\n  }\\n}\\n\",\"variables\":{}}"
+
+  result = https.request(request)
+   
+  resource.update(client_status: result.code, client_message: result.read_body)
+rescue StandardError => e
+  resource.update(exception: "EtagError", message: e.message)  
+end
+
+Scholarsphere::Migration::Resource.where(model: 'FileSet').where('exception IS NULL and client_status IS NULL').each do |resource|
+  update_file_set(resource)
+end
+```
+
 ## Compare Checksums
 
 See https://teppen.io/2018/06/23/aws_s3_etags/
