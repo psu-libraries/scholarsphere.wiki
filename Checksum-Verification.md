@@ -73,16 +73,33 @@ end
 See https://teppen.io/2018/06/23/aws_s3_etags/
 
 ``` ruby
-checked = []
-missing = []
+def check_md5(pid:, etag:)
+  file_set = FileSet.find(pid)
 
-Scholarsphere::Migration::Resource.where(model: 'FileSet').where(client_status: "200").each do |resource|
-  etag = resource.message.dig('data', 'file', 'etag')
-
-  if etag
-    checked << resource.pid if etag.match?('-')
+  if file_set.original_checksum.first == etag
+    "passed"
   else
-    missing << resource.pid
+    "failed"
+  end
+rescue
+  "unknown"
+end
+
+report = {}
+
+Scholarsphere::Migration::Resource.where(model: 'FileSet').each do |resource|
+  if resource.client_status == "200"
+    etag = resource.message.dig('data', 'file', 'etag')
+
+    if etag.nil?
+      report[resource.pid] = "Etag is missing. It's been removed from Scholarsphere 4"
+    elsif etag.match?('-')
+      report[resource.pid] = "Skipped"
+    else
+      report[resource.pid] = check_md5(pid: resource.pid, etag: etag)
+    end
+  else
+    report[resource.pid] = "#{resource.exception}: #{resource.error}"
   end
 end
 ```
