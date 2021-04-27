@@ -71,3 +71,21 @@ end
 ## Compare Checksums
 
 See https://teppen.io/2018/06/23/aws_s3_etags/
+
+``` ruby
+checked = []
+missing = []
+
+Scholarsphere::Migration::Resource.where(model: 'FileSet').where(client_status: "200").each do |resource|
+  etag = resource.message.dig('data', 'file', 'etag')
+
+  if etag
+    checked << resource.pid if etag.match?('-')
+  else
+    missing << resource.pid
+  end
+end
+```
+  
+  
+
