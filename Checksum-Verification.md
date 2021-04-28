@@ -103,6 +103,25 @@ Scholarsphere::Migration::Resource.where(model: 'FileSet').each do |resource|
   end
 end
 ```
+
+### Re-calculate failed checksums
+
+The md5 checksum that was from the Fits report does not match the checksum in Scholarsphere 4, so we re-calculate the checksum from the existing file in Scholarsphere 3. This is most likely because the a newer version of the file was uploaded, but Fits was never run or updated.
+
+``` ruby
+report.select { |k, v| v == "failed" }.keys.map do |pid|
+  resource = Scholarsphere::Migration::Resource.find_by(pid: pid)
+  etag = resource.message.dig('data', 'file', 'etag')
+  file_set = FileSet.find(pid)
+  location = FileSetDiskLocation.new(file_set)
+  md5 = Digest::MD5.hexdigest File.read(location.path)
   
+  if etag == md5
+    report[resource.pid] = "passed"
+  else
+    report[resource.pid] = "failed"
+  end
+end
+```
   
 
