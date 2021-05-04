@@ -123,5 +123,33 @@ report.select { |k, v| v == "failed" }.keys.map do |pid|
   end
 end
 ```
+
+### Calculate S3 Etags for large files
+
+The Etag isn't the _actual_ md5, it is a custom etag created for multipart uploads. In this case, we calculate the custom etag locally and compare it to the original from Amazon.
+
+
+``` ruby
+total = report.select { |k, v| v == "Skipped" }.keys.count
+counter = 1
+report.select { |k, v| v == "Skipped" }.keys.map do |pid|
+  resource = Scholarsphere::Migration::Resource.find_by(pid: pid)
+  etag = resource.message.dig('data', 'file', 'etag')
+  file_set = FileSet.find(pid)
+  location = FileSetDiskLocation.new(file_set)
+  command = "./s3md5 --etag #{etag} 50 #{location.path}"
+  print "Checking #{counter}/#{total}..."
+  stdout, stderr, status = Open3.capture3(command)
+  
+  if status == 0 && stdout == "TRUE"
+    report[resource.pid] = "passed"
+  else
+    report[resource.pid] = "failed"
+  end
+  puts "done!"
+  counter = counter + 1
+end
+```
+
   
 
