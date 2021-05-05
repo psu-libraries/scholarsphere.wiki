@@ -128,6 +128,8 @@ end
 
 The Etag isn't the _actual_ md5, it is a custom etag created for multipart uploads. In this case, we calculate the custom etag locally and compare it to the original from Amazon.
 
+Note: This was originally set to look for "Skipped" values, but an earlier iteration incorrectly marked the results "failed" so we went back and re-checked only the remaining failed checks.
+
 
 ``` ruby
 total = report.select { |k, v| v == "failed" }.keys.count
