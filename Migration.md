@@ -379,3 +379,7 @@ Run the rake taks to import the statistics:
 
 This will enqueue several thousand jobs to update each statistic. You can follow along from the [Sidekiq queue](https://scholarsphere.k8s.libraries.psu.edu/admin/sidekiq/)
 
+### Verify File Checksums
+
+Migrated files were verified using the etags that were calculated by Amazon's S3 service upon upload. These were either md5 checksums, or multipart checksums. The details for the verification can be found [here](https://github.com/psu-libraries/scholarsphere/wiki/Checksum-Verification)
+
