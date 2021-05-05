@@ -130,9 +130,9 @@ The Etag isn't the _actual_ md5, it is a custom etag created for multipart uploa
 
 
 ``` ruby
-total = report.select { |k, v| v == "Skipped" }.keys.count
+total = report.select { |k, v| v == "failed" }.keys.count
 counter = 1
-report.select { |k, v| v == "Skipped" }.keys.map do |pid|
+report.select { |k, v| v == "failed" }.keys.map do |pid|
   resource = Scholarsphere::Migration::Resource.find_by(pid: pid)
   etag = resource.message.dig('data', 'file', 'etag')
   file_set = FileSet.find(pid)
@@ -141,7 +141,7 @@ report.select { |k, v| v == "Skipped" }.keys.map do |pid|
   print "Checking #{counter}/#{total}..."
   stdout, stderr, status = Open3.capture3(command)
   
-  if status == 0 && stdout == "TRUE"
+  if status == 0 && stdout
     report[resource.pid] = "passed"
   else
     report[resource.pid] = "failed"
