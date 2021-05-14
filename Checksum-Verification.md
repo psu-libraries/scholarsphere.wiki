@@ -155,5 +155,19 @@ report.select { |k, v| v == "failed" }.keys.map do |pid|
 end
 ```
 
+## Outcomes
+
+There are three scenarios
+
+    Initial md5 calculated by Fits in SS3 matches the md5 Etag in S3
+    Outcome: nothing to do ✅
+
+    Initial md5 calculated by Fits in SS3 does NOT match the md5 Etag in S3
+    Outcome: Re-calculate the md5 Scholarsphere 3 ✅
+    Notes: This likely happened because a newer version of the file was uploaded to Scholarsphere 3, and Fits was never re-run to capture the updated md5.
+
+    The Etag in S3 is not an md5
+    Outcome: Calculate the S3 Etag locally in Scholarpshere 3 and compare ✅
+
   
 
