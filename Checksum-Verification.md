@@ -170,4 +170,4 @@ There are three scenarios
     Outcome: Calculate the S3 Etag locally in Scholarpshere 3 and compare ✅
 
   
-
+See https://github.com/psu-libraries/scholarsphere/issues/1006
