@@ -1,4 +1,4 @@
-## For 4.3.0
+## For 4.8.0
 
 ### The Day Before
 
@@ -14,7 +14,7 @@ Put app in read-only mode
 
 Verify we're in read-only mode and merge the PR in scholarsphere-config
 
-Verify 4.3 is deployed: https://scholarsphere.psu.edu/health/version.json
+Verify the version we want is deployed: https://scholarsphere.psu.edu/health/version.json
 
 Login in to the pod
 
@@ -24,28 +24,9 @@ Launch the rails console
 
     bundle exec rails c
 
-### Migrate file versions
+### Check migration
 
-Grab an example record:
-
-    work_version = WorkVersion.where('version_number > 1').last
-    work_version.file_version_memberships[0].versions
-
-Should be an empty set, or have no records with a `:create` action.
-
-Run the migration:
-
-    AuthorshipMigration::FileVersionMembershipMigration.migrate_all_file_version_memberships
-
-Reload the example record and there should now be versions with a `:create` action.
-
-### Remove Unidentified Actors
-
-    AuthorshipMigration::RemoveBadActors.call
-
-Verify:
-
-    Actor.where(psu_id: nil, orcid: nil)
+    FileResource.where('uuid IS NULL').count
 
 ### Delete and Reindex
 
@@ -64,6 +45,4 @@ Turn off read-only mode
     k rollout restart deployment/scholarsphere
 
 Verify things are working.
-
-
 
