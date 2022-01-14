@@ -15,6 +15,11 @@ All of scholarsphere's configuration is done via environment variables. the mini
 
 Starting up the whole stack:
 
+    docker compose up 
+
+Starting up the whole stack (rebuild the container):
+If you make changes to the Dockerfile, you may want to rebuild. use the `--build` flag to accomplish this 
+
     docker compose up --build
 
 Starting up bits of the stack (lets say you want to run rails locally, and run minio and solr in docker)
