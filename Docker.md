@@ -55,7 +55,7 @@ Note: you may need to run `rake solr:init` prior to this.
 Attach to the web container to do things like use `binding.pry` 
 If you Ctrl-C an attached session, you will need to restart the container 
 
-   docker attach scholarsphere-web-1
+    docker attach scholarsphere-web-1
 
 ## Logs
 
