@@ -6,43 +6,48 @@ If you don't have docker installed, you can install Docker via the following com
     brew cask install docker --appdir=~/Applications
     open ~/Applications/Docker.app
 
+## Configure the app 
+All of scholarsphere's configuration is done via environment variables. the minimal set of variables to get up and running is in `.envrc.sample` copy this into .envrc (this file is gitignored) and source it. `source .envrc` You can also use direnv to automagically source your .envrc files (https://direnv.net/) 
+
+
+
 ## Building Containers
 
 Starting up the whole stack:
 
-    docker-compose up --build
+    docker compose up --build
 
 Starting up bits of the stack (lets say you want to run rails locally, and run minio and solr in docker)
 
-    docker-compose up solr minio
+    docker compose up solr minio
 
 docker-compose commands will run foregrounded, you can shoot them to the background by using the  `-d` flag. For example:
 
-    docker-compose up -d solr
+    docker compose up -d solr
 
 ## Running Commands
 
 If you need to run commands in the context of the rails application, you can do so by running the following prefix
 
-    docker-compose exec web {{ command }}
+    docker compose exec web {{ command }}
 
 Examples of things you might want to do 
 
-    docker-compose exec web bundle install
-    docker-compose exec web rails c
+    docker compose exec web bundle install
+    docker compose exec web rails c
 
 ### RSpec
 
 You can run the entire test suite within a container:
 
-    docker-compose exec web bash
+    docker compose exec web bash
     bundle exec rake solr:init
     export RAILS_ENV=test
     bundle exec rspec
 
 To run a specific test outside of the container:
 
-    docker-compose exec -e RAILS_ENV=test web bundle exec rspec path/to/spec
+    docker compose exec -e RAILS_ENV=test web bundle exec rspec path/to/spec
 
 Note: you may need to run `rake solr:init` prior to this.
 
