@@ -7,7 +7,9 @@ If you don't have docker installed, you can install Docker via the following com
     open ~/Applications/Docker.app
 
 ## Configure the app 
-All of scholarsphere's configuration is done via environment variables. the minimal set of variables to get up and running is in `.envrc.sample` copy this into .envrc, fill in the variables (values are in vault) and source it. `source .envrc` You can also use direnv to automagically source your .envrc files (https://direnv.net/) 
+All of scholarsphere's configuration is done via environment variables. the minimal set of variables to get up and running is in `.envrc.sample` copy this into .envrc, fill in the variables (values are in vault) and source it. `source .envrc` You can also use direnv to automagically source your .envrc files (https://direnv.net/)
+
+ [Setup Vault](vault) 
 
 
 ## Running Scholarsphere
