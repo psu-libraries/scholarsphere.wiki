@@ -11,7 +11,7 @@ All of scholarsphere's configuration is done via environment variables. the mini
 
 
 
-## Building Containers
+## Running Scholarsphere
 
 Starting up the whole stack:
 
@@ -50,6 +50,12 @@ To run a specific test outside of the container:
     docker compose exec -e RAILS_ENV=test web bundle exec rspec path/to/spec
 
 Note: you may need to run `rake solr:init` prior to this.
+
+## Attach to web container 
+Attach to the web container to do things like use `binding.pry` 
+If you Ctrl-C an attached session, you will need to restart the container 
+
+   docker attach scholarsphere-web-1
 
 ## Logs
 
