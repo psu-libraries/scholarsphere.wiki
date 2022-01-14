@@ -10,7 +10,6 @@ If you don't have docker installed, you can install Docker via the following com
 All of scholarsphere's configuration is done via environment variables. the minimal set of variables to get up and running is in `.envrc.sample` copy this into .envrc (this file is gitignored) and source it. `source .envrc` You can also use direnv to automagically source your .envrc files (https://direnv.net/) 
 
 
-
 ## Running Scholarsphere
 
 Starting up the whole stack:
@@ -29,6 +28,9 @@ Starting up bits of the stack (lets say you want to run rails locally, and run m
 docker-compose commands will run foregrounded, you can shoot them to the background by using the  `-d` flag. For example:
 
     docker compose up -d solr
+
+## Seed the database
+    docker compose exec web bundle exec rails db:seed
 
 ## Running Commands
 
