@@ -54,7 +54,7 @@ The following table describes how metadata fields are stored (at the Work or Ver
 | Work Type                    | Work                         | ...                             |
 | Embargo Release Date         | Work                         | ...                             |
 | Collection Memberships       | Work                         | ...                             |
-| DOI                          | Both                         | Work-level & Version-level DOIs |
+| DOI                          | Work                         | Version-level DOIs one day!     |
 | Version State                | Version                      | Only one Draft Version per Work |
 | *descriptive metadata (see table)* | Version                      | ...                             |
 
