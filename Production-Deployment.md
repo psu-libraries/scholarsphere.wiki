@@ -2,6 +2,15 @@
 
 You will be deploying the latest code in the main branch to production. Make sure you've done any additional testing that's required outside of the usual automated tests in CircleCI. Verify that there are no running CI builds and the most current build on the main branch is green.
 
+## Announce Maintenance Window
+
+Canned text for maintenance window:
+
+> ScholarSphere maintenance is scheduled for January 22, 6-7AM EST. During that time, site functionality may be limited. New submissions and revisions are not permitted.
+
+Included this in the "Announcement" form of the Application settings.
+
+
 ## Tag
 
 This can be done the day before the deployment, if needed.
