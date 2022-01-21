@@ -10,7 +10,7 @@ Canned text for maintenance window:
 
 If maintenance includes use of "read-only" mode, add this sentence to the above:
 
-> New submissions and revisions are not permitted.
+> New submissions and revisions will not be permitted.
 
 Included this in the "Announcement" form of the Application settings.
 
