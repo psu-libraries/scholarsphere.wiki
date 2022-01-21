@@ -6,7 +6,11 @@ You will be deploying the latest code in the main branch to production. Make sur
 
 Canned text for maintenance window:
 
-> ScholarSphere maintenance is scheduled for January 22, 6-7AM EST. During that time, site functionality may be limited. New submissions and revisions are not permitted.
+> ScholarSphere maintenance is scheduled for January 22, 6-7AM EST. During that time, site functionality may be limited. 
+
+If maintenance includes use of "read-only" mode, add this sentence to the above:
+
+> New submissions and revisions are not permitted.
 
 Included this in the "Announcement" form of the Application settings.
 
