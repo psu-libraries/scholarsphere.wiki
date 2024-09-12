@@ -1,3 +1,5 @@
+TODO: Update wiki.  The `preview/` branch name convention is deprecated.  Now all you need to do to deploy a preview is add the "preview" label to your PR.
+
 ScholarSphere 4 has N number of "dev" environments where Developers can have their code running in a production-like, isolated environment. 
 
 # Conventions
