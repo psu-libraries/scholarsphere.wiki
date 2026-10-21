@@ -24,7 +24,7 @@ If you make changes to the Dockerfile, you may want to rebuild. use the `--build
 docker compose up --build
 ```
 
-Starting up bits of the stack (lets say you want to run rails locally, and run minio and solr in docker)
+Starting up bits of the stack (lets say you want to run rails locally, and run solr and seaweedfs in docker)
 
 ```bash
 docker compose up solr seaweedfs
