@@ -65,7 +65,7 @@ docker compose exec web rails c
 You can run the entire test suite within a container:
 
 ```bash
-compose exec web bash
+docker compose exec web bash
 exec rake solr:init
 export RAILS_ENV=test
 bundle exec rspec
